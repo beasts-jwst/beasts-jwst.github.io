@@ -2,112 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sample and observations of JWST GO 2659 (BEASTS): why spectroscopy was needed, how the five candidates were selected in COSMOS, and the NIRSpec IFU prism observations.">
-  <title>Observations — Beasts in the Bubbles</title>
-  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261215">
+  <!-- Redirect: the site is now a single page. Safe to delete once old links have aged out. -->
+  <title>Moved &mdash; Beasts in the Bubbles</title>
+  <link rel="canonical" href="https://beasts-jwst.github.io/">
+  <meta name="robots" content="noindex">
+  <script>location.replace('index.html' + ({'#targets': '#selection', '#spectroscopy': '#spectroscopy', '#observing': '#observing'}[location.hash] || '#observations'));</script>
+  <noscript><meta http-equiv="refresh" content="0; url=index.html#observations"></noscript>
 </head>
 <body>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="images/logo/BEASTS-White-Transparent.svg" width="2172" height="724" alt="BEASTS, home">
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        <ul>
-          <li><a href="index.html">Overview</a></li>
-          <li><a href="survey-design.html" aria-current="page">Observations</a></li>
-          <li><a href="results.html">Results</a></li>
-          <li><a href="index.html#papers">Publications</a></li>
-          <li><a href="team.html">Team</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <div class="wrap">
-
-      <h1>Sample and observations</h1>
-      <p class="sub">Why the program needed spectra, how the targets were selected, and how they were observed.</p>
-
-      <h2 id="spectroscopy">Why spectroscopy</h2>
-      <p>
-        In broadband imaging, the Lyman break of a galaxy at <span class="nowrap"><i>z</i>&#8239;&sim;&#8239;9</span>
-        and the Balmer break of a dusty or evolved galaxy at <span class="nowrap"><i>z</i>&#8239;&sim;&#8239;2</span>
-        produce similar colours, and a strong emission line within one filter can mimic a break. At the bright
-        end of the luminosity function, where sources are few, a single misidentified object changes the
-        inferred number density.
-      </p>
-      <p>
-        A prism spectrum measures the shape of the break and the rest-frame optical emission lines in one
-        exposure. With them come the redshift, the ionization state of the gas, a star-formation rate that does
-        not depend on the ultraviolet alone, and a directly measured continuum.
-      </p>
-
-      <h2 id="targets">Target selection</h2>
-      <p>
-        The bright end of the ultraviolet luminosity function declines steeply, so the most luminous galaxies at
-        these redshifts are rare and largely absent from the small JWST deep fields. Finding them requires area
-        rather than depth. The 2&#8239;deg<sup>2</sup> COSMOS field provides both the area and the multi-band
-        imaging needed to locate a continuum break photometrically.
-      </p>
-      <p>
-        Kauffmann et al. (2022) assembled a <span class="nowrap"><i>z</i>&#8239;&ge;&#8239;7.5</span> sample from the
-        COSMOS2020 catalog (Weaver et al. 2022), using L<span class="sc">e</span>PHARE and EAZY photometric
-        redshifts for both photometric versions of the catalog. GO&nbsp;2659 observed five of its most luminous
-        <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span> candidates.
-      </p>
-      <!-- EDIT ME: add the exact selection cuts from the paper if you want them here. -->
-
-      <h2 id="observing">Observations</h2>
-      <p>
-        The targets are degrees apart, so the program consists of five independent pointings. The integral field
-        unit was chosen over a slit because it collects all of the light from each source regardless of pointing
-        accuracy or morphology, which removes slit losses from the luminosity measurements.
-      </p>
-      <p>
-        PRISM/CLEAR covers 0.6&ndash;5.3&#8239;&micro;m in a single setting, so the break and the rest-frame
-        optical lines are observed at any redshift in the expected range. The cost is resolution: at
-        <span class="nowrap"><i>R</i>&#8239;&asymp;&#8239;100</span>, H&beta; and the
-        [O&#8239;<span class="sc">iii</span>] doublet blend, and the line widths carry no kinematic information.
-        The program makes no kinematic measurements.
-      </p>
-
-      <dl class="params">
-        <dt>Program</dt>         <dd>JWST GO 2659, Cycle&nbsp;1 (PI J.&nbsp;R. Weaver)</dd>
-        <dt>Instrument</dt>      <dd>NIRSpec integral field unit</dd>
-        <dt>Disperser</dt>       <dd>PRISM/CLEAR, <i>R</i>&#8239;&asymp;&#8239;100</dd>
-        <dt>Coverage</dt>        <dd>0.6&ndash;5.3&#8239;&micro;m</dd>
-        <dt>Field of view</dt>   <dd>3&Prime; &times; 3&Prime;; cubes sampled at 0.05&Prime;</dd>
-        <dt>Dither</dt>          <dd>4-point SPARSE-CYCLING</dd>
-        <dt>Readout</dt>         <dd>NRSIRS2RAPID, 2 integrations of 10 groups</dd>
-        <dt>Exposure</dt>        <dd>5952&#8239;s per target (5836&#8239;s effective)</dd>
-        <dt>Targets</dt>         <dd>5, in COSMOS</dd>
-        <dt>Dates</dt>           <dd>2023 December 3 (BEASTS-1, BEASTS-2 and both interlopers); 2024 January 4 (BEASTS-3)</dd>
-      </dl>
-
-    </div>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>Beasts in the Bubbles &middot; JWST Cycle&nbsp;1 GO&nbsp;2659 &middot; PI J.&nbsp;R. Weaver, MIT Kavli Institute for Astrophysics and Space Research</p>
-      <p><a href="https://mast.stsci.edu/search/ui/#/jwst">Data on MAST</a> &middot; <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659">ADS</a> &middot; <a href="team.html#contact">Contact</a></p>
-      <!-- Partner logos: add or remove an <li> to change them. -->
-      <ul class="partners">
-        <li><img src="images/logos/nasa.webp" alt="NASA" loading="lazy"></li>
-        <li><img src="images/logos/mit.svg" alt="Massachusetts Institute of Technology" loading="lazy"></li>
-        <li><img src="images/logos/dawn.webp" alt="Cosmic Dawn Center (DAWN)" loading="lazy"></li>
-        <li><img src="images/logos/ucr.webp" alt="University of California, Riverside" loading="lazy"></li>
-      </ul>
-    </div>
-  </footer>
-
+  <p>This page has moved to <a href="index.html#observations">the main page</a>.</p>
 </body>
 </html>

@@ -9,22 +9,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261215">
+  <link rel="stylesheet" href="css/style.css?v=20261215b">
 </head>
-<body>
+<body id="top">
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html">
-        <img src="images/logo/BEASTS-White-Transparent.svg" width="2172" height="724" alt="BEASTS, home">
+      <a class="brand" href="#top">
+        <img src="images/logo/BEASTS-White-Transparent.svg" width="2172" height="724" alt="BEASTS, top of page">
       </a>
-      <nav class="site-nav" aria-label="Main">
+      <nav class="site-nav" aria-label="Sections">
         <ul>
-          <li><a href="index.html" aria-current="page">Overview</a></li>
-          <li><a href="survey-design.html">Observations</a></li>
-          <li><a href="results.html">Results</a></li>
-          <li><a href="index.html#papers">Publications</a></li>
-          <li><a href="team.html">Team</a></li>
+          <li><a href="#top" aria-current="true">Overview</a></li>
+          <li><a href="#observations">Observations</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#papers">Publications</a></li>
+          <li><a href="#team">Team</a></li>
         </ul>
       </nav>
     </div>
@@ -55,11 +55,11 @@
 
       <figure>
         <div class="triptych">
-          <a href="results.html#figure-1"><img src="images/beasts-1.webp" width="600" height="600"
+          <a href="#figure-1"><img src="images/beasts-1.webp" width="600" height="600"
              alt="Colour IFU image of BEASTS-1 at z = 7.17: two overlapping components, one redder from strong oxygen emission, with a faint unrelated foreground galaxy below."></a>
-          <a href="results.html#figure-1"><img src="images/beasts-2.webp" width="600" height="600"
+          <a href="#figure-1"><img src="images/beasts-2.webp" width="600" height="600"
              alt="Colour IFU image of BEASTS-2 at z = 7.68: three components along a diagonal line, the lowest pinker and the highest bluer."></a>
-          <a href="results.html#figure-1"><img src="images/beasts-3.webp" width="600" height="600"
+          <a href="#figure-1"><img src="images/beasts-3.webp" width="600" height="600"
              alt="Colour IFU image of BEASTS-3 at z = 8.21: two tightly overlapping components, one bluer and one redder."></a>
         </div>
         <figcaption>
@@ -69,21 +69,191 @@
         </figcaption>
       </figure>
 
-      <h2>Summary of results</h2>
-      <ol class="results">
-        <li>Each system resolves into two or three components spread over 0.8&ndash;3.3&#8239;kpc in projection, very likely physically associated.</li>
-        <li>In BEASTS-1 and BEASTS-3, a component that formed most of its stars in the last 10&#8239;Myr lies within 1&#8239;kpc of an older, more massive and more oxygen-rich companion. An encounter between them may have triggered the burst.</li>
-        <li>None of the three shows Ly&alpha; emission, and all three show a Ly&alpha; damping wing from neutral hydrogen, which moved their photometric redshifts up to <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span>.</li>
-        <li>Blending, the bursts and the overestimated redshifts make each cataloged system appear more luminous and more massive than any of its components. Resolved, each is consistent with a typical progenitor of a massive galaxy at <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;4</span>.</li>
-        <li>The other two candidates are quiescent galaxies at <span class="nowrap"><i>z</i>&#8239;=&#8239;1.73</span> and 2.84, whose old stellar populations mimicked a galaxy at <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span> in the photometry.</li>
-      </ol>
-      <p class="small">
-        At the prism&rsquo;s resolution (<i>R</i>&#8239;&asymp;&#8239;100) the spectra carry no kinematic information.
-        Targets, figures and the cubes are on the <a href="results.html">Results</a> page; selection and
-        observations on the <a href="survey-design.html">Observations</a> page.
+      <!-- ═══ OBSERVATIONS ═══ -->
+      <h2 id="observations">Observations</h2>
+
+      <h3 id="spectroscopy">Why spectroscopy</h3>
+      <p>
+        In broadband imaging, the Lyman break of a galaxy at <span class="nowrap"><i>z</i>&#8239;&sim;&#8239;9</span>
+        and the Balmer break of a dusty or evolved galaxy at <span class="nowrap"><i>z</i>&#8239;&sim;&#8239;2</span>
+        produce similar colours, and a strong emission line within one filter can mimic a break. At the bright
+        end of the luminosity function, where sources are few, a single misidentified object changes the
+        inferred number density. A prism spectrum measures the shape of the break and the rest-frame optical
+        emission lines in one exposure, and with them the redshift, the ionization state of the gas and the
+        star-formation rate.
       </p>
 
-      <h2 id="next">Follow-up</h2>
+      <h3 id="ifu">Why an integral field unit</h3>
+      <p>
+        A slit or micro-shutter gives one spectrum per source. That can confirm a redshift, but not whether a
+        bright source is one galaxy or several. Each of our targets is a single source in COSMOS2020, whose
+        near-infrared imaging cannot separate galaxies a few kiloparsecs apart at these redshifts. In one
+        spectrum their light would be mixed: the strong lines of a young starburst and the continuum of an
+        older, more massive neighbour would be read as a single galaxy.
+      </p>
+      <p>
+        The IFU records a spectrum at every position in a 3&Prime;&#8239;&times;&#8239;3&Prime; field. The number
+        of components is then measured rather than assumed, and their emission lines, star-formation histories
+        and oxygen abundances can be compared one by one. Foreground galaxies can be identified and excluded.
+        The field also captures the light of the whole source, whatever its shape, which removes slit losses
+        from the luminosity measurements.
+      </p>
+      <p>
+        The components overlap even at the resolution of JWST, so we separate their spectra by modelling every
+        source in the cube at once. The <a href="#cubes">cube viewer</a> shows the data and the separated spectra.
+      </p>
+
+      <h3 id="selection">Target selection</h3>
+      <p>
+        The most luminous galaxies at these redshifts are rare and largely absent from the small JWST deep
+        fields, so finding them requires area rather than depth. The 2&#8239;deg<sup>2</sup> COSMOS field has both
+        the area and the multi-band imaging needed to locate a continuum break photometrically. Kauffmann et
+        al. (2022) assembled a <span class="nowrap"><i>z</i>&#8239;&ge;&#8239;7.5</span> sample from the COSMOS2020
+        catalog (Weaver et al. 2022), using L<span class="sc">e</span>PHARE and EAZY photometric redshifts for
+        both photometric versions of the catalog. GO&nbsp;2659 observed five of its most luminous
+        <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span> candidates.
+      </p>
+      <!-- EDIT ME: add the exact selection cuts from the paper if you want them here. -->
+
+      <h3 id="observing">Setup</h3>
+      <p>
+        PRISM/CLEAR covers 0.6&ndash;5.3&#8239;&micro;m in a single setting, so the break and the rest-frame
+        optical lines are observed at any redshift in the expected range. The cost is resolution: at
+        <span class="nowrap"><i>R</i>&#8239;&asymp;&#8239;100</span>, H&beta; and the
+        [O&#8239;<span class="sc">iii</span>] doublet blend, and the line widths carry no kinematic information.
+        The program makes no kinematic measurements.
+      </p>
+
+      <dl class="params">
+        <dt>Program</dt>         <dd>JWST GO 2659, Cycle&nbsp;1 (PI J.&nbsp;R. Weaver)</dd>
+        <dt>Instrument</dt>      <dd>NIRSpec integral field unit</dd>
+        <dt>Disperser</dt>       <dd>PRISM/CLEAR, <i>R</i>&#8239;&asymp;&#8239;100</dd>
+        <dt>Coverage</dt>        <dd>0.6&ndash;5.3&#8239;&micro;m</dd>
+        <dt>Field of view</dt>   <dd>3&Prime; &times; 3&Prime;; cubes sampled at 0.05&Prime;</dd>
+        <dt>Dither</dt>          <dd>4-point SPARSE-CYCLING</dd>
+        <dt>Readout</dt>         <dd>NRSIRS2RAPID, 2 integrations of 10 groups</dd>
+        <dt>Exposure</dt>        <dd>5952&#8239;s per target (5836&#8239;s effective)</dd>
+        <dt>Targets</dt>         <dd>5, in COSMOS</dd>
+        <dt>Dates</dt>           <dd>2023 December 3 (BEASTS-1, BEASTS-2 and both interlopers); 2024 January 4 (BEASTS-3)</dd>
+      </dl>
+
+      <!-- ═══ RESULTS ═══ -->
+      <h2 id="results">Results</h2>
+      <p class="sub">From Paper I (Weaver et al., in prep.)</p>
+      <ol class="results">
+        <li>Each system consists of two or three components, 0.8&ndash;3.3&#8239;kpc apart in projection and very likely physically associated.</li>
+        <li>In BEASTS-1 and BEASTS-3, a starburst of the last 10&#8239;Myr, possibly triggered by an encounter, lies within 1&#8239;kpc of an older, more massive companion.</li>
+        <li>All three show a Ly&alpha; damping wing and no Ly&alpha; emission, which moved their photometric redshifts up to <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span>.</li>
+        <li>As cataloged, each system appears more luminous and more massive than any of its components. Resolved, each is consistent with a typical progenitor of a massive galaxy at <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;4</span>.</li>
+      </ol>
+
+      <!-- ═══ TARGETS: values from Table 1 of Paper I ═══ -->
+      <h3 id="targets">Targets</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col"></th>
+              <th scope="col">COSMOS2020 ID</th>
+              <th scope="col">Other ID</th>
+              <th scope="col" class="r">R.A. (deg)</th>
+              <th scope="col" class="r">Dec. (deg)</th>
+              <th scope="col" class="r"><i>z</i><sub>spec</sub></th>
+              <th scope="col" class="r">Components</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">BEASTS-1</th><td class="dim"><i>Sk&ouml;ll &amp; Hati</i></td><td>852845</td><td class="dim">&mdash;</td><td class="r">149.712220</td><td class="r">+2.231987</td><td class="r">7.17</td><td class="r">2</td></tr>
+            <tr><th scope="row">BEASTS-2</th><td class="dim"><i>the Norns</i></td><td>978062</td><td>REBELS-18</td><td class="r">149.449603</td><td class="r">+2.345423</td><td class="r">7.68</td><td class="r">3</td></tr>
+            <tr><th scope="row">BEASTS-3</th><td class="dim"><i>Huginn &amp; Muninn</i></td><td>564423</td><td>REBELS-24</td><td class="r">150.132846</td><td class="r">+1.963922</td><td class="r">8.21</td><td class="r">2</td></tr>
+            <tr class="sep"><th scope="row" class="dim">Interloper</th><td class="dim">quiescent</td><td>441697</td><td class="dim">&mdash;</td><td class="r">149.412568</td><td class="r">+1.844489</td><td class="r">1.73</td><td class="r">1</td></tr>
+            <tr><th scope="row" class="dim">Interloper</th><td class="dim">quiescent</td><td>1356755</td><td class="dim">&mdash;</td><td class="r">149.356071</td><td class="r">+2.711469</td><td class="r">2.84</td><td class="r">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">
+        Positions are flux-weighted means of the component centroids. The candidates come from the
+        <span class="nowrap"><i>z</i>&#8239;&ge;&#8239;7.5</span> sample of Kauffmann et al. (2022), built on COSMOS2020.
+      </p>
+
+      <!-- ═══ FIGURE 1 ═══
+           To add a figure, copy this <figure> block, put the image in images/ and keep the alt text. -->
+      <h3 id="figure-1">Figure 1</h3>
+      <figure>
+        <div class="paper-fig">
+          <img src="images/overview.webp" width="1383" height="1595" loading="lazy"
+               alt="Three rows, one per system. Left: a colour IFU image and a detection image outlining each component. Right: the spectrum of each component and of the whole system from 0.8 to 5.2 microns, with the Lyman break and strong oxygen and hydrogen lines marked.">
+        </div>
+        <figcaption>
+          <b>IFU images and component spectra of the three systems.</b> Left: colour image from the cube
+          (top) and 1&ndash;3&#8239;&micro;m detection image with the component footprints (bottom). Hue is from
+          rest-frame [O&#8239;<span class="sc">iii</span>]+H&beta; (red), 3500&ndash;4300&#8239;&Aring; (green) and
+          1400&ndash;2400&#8239;&Aring; (blue). Right: component spectra and grouped total in <i>f</i><sub>&lambda;</sub>,
+          offset vertically, with 1&sigma; uncertainties (grey). The components of each system have distinct spectra.
+        </figcaption>
+      </figure>
+
+      <!-- ═══ THE CUBES ══════════════════════════════════════════════════════
+           Driven by js/cube-explorer.js from data/cubes/beasts-N.{png,json}, which
+           tools/export_cube_previews.py writes from the reanalysis products.
+      ════════════════════════════════════════════════════════════════════ -->
+      <h3 id="cubes">The cubes</h3>
+      <p>
+        An IFU cube holds an image at every wavelength. Moving through it shows where in each system the
+        light at a given wavelength comes from: below Ly&alpha; the field is dark, in the rest-frame
+        ultraviolet every component is visible, and at [O&#8239;<span class="sc">iii</span>] and H&beta; the
+        components separate by line strength.
+      </p>
+
+      <div class="explorer" id="cube-explorer">
+        <div role="tablist" aria-label="System">
+          <button type="button" role="tab" aria-selected="true" data-sys="1">BEASTS-1</button>
+          <button type="button" role="tab" aria-selected="false" data-sys="2">BEASTS-2</button>
+          <button type="button" role="tab" aria-selected="false" data-sys="3">BEASTS-3</button>
+        </div>
+        <div class="explorer-grid">
+          <div>
+            <div style="position:relative">
+              <canvas width="40" height="40" role="img" aria-label="IFU image at the selected wavelength"></canvas>
+              <svg class="overlay" viewBox="0 0 40 40" aria-hidden="true" style="position:absolute; inset:0"></svg>
+            </div>
+            <p class="imgnote">2.0&Prime; &times; 2.0&Prime; cutout, 0.05&Prime; pixels. Letters mark the component centroids.</p>
+          </div>
+          <div>
+            <svg class="spectrum" viewBox="0 0 600 250" role="img" aria-label="Deblended component spectra, with the selected wavelength marked"></svg>
+            <div class="key"></div>
+            <div class="controls">
+              <button type="button" class="play" aria-pressed="false">Play</button>
+              <input type="range" min="0" max="0" value="0" aria-label="Wavelength">
+            </div>
+            <p class="readout"><span>&lambda;<sub>obs</sub> = <span data-out="obs">&ndash;</span>&#8239;&micro;m</span><span>&lambda;<sub>rest</sub> = <span data-out="rest">&ndash;</span>&#8239;&Aring;</span><span data-out="line"></span></p>
+          </div>
+        </div>
+        <noscript><p class="small">The cube viewer needs JavaScript.</p></noscript>
+      </div>
+      <p class="small">
+        Images: background-subtracted cubes (v9.1 reduction; Nezhad et al., in prep.), averaged over pairs of
+        channels and shown on one asinh stretch per system, so brightness compares across wavelength.
+        Spectra: the deblended component spectra and grouped total of Paper I, in
+        <i>f</i><sub>&lambda;</sub> (10<sup>&minus;20</sup>&#8239;erg&#8239;s<sup>&minus;1</sup>&#8239;cm<sup>&minus;2</sup>&#8239;&Aring;<sup>&minus;1</sup>).
+      </p>
+
+      <!-- ═══ DATA ACCESS ═══ -->
+      <h3 id="data">Data access</h3>
+      <p>
+        The exclusive access period has ended. Raw and pipeline-processed data are available from
+        <a href="https://mast.stsci.edu/search/ui/#/jwst">MAST</a> (program 2659). Our reduced cubes, component
+        spectra and measurement catalogs will be released with the first papers, together with the software
+        used to produce them.
+      </p>
+      <p>
+        The parent photometric catalog, COSMOS2020 (Weaver et al. 2022), is public at
+        <a href="https://cosmos.astro.caltech.edu">cosmos.astro.caltech.edu</a> and through CDS/VizieR.
+        Questions about the data: see <a href="#contact">Contact</a>.
+      </p>
+
+      <h3 id="next">Follow-up program</h3>
       <p>
         JWST Cycle&nbsp;5 program GO&nbsp;11286, <i>The Euclid&ndash;JWST Synergy: Revealing the Nature of Extremely
         Luminous <span class="nowrap">z&#8239;&sim;&#8239;9</span> Galaxies</i> (PI N. Allen; co-PIs P. Oesch and
@@ -92,6 +262,7 @@
       </p>
       <p class="small"><a href="https://www.stsci.edu/jwst/science-execution/approved-programs/general-observers/cycle-5-go">Cycle&nbsp;5 approved programs (STScI)</a></p>
 
+      <!-- ═══ PUBLICATIONS ═══ -->
       <h2 id="papers">Publications</h2>
 
       <h3 class="refgroup">BEASTS papers</h3>
@@ -124,13 +295,86 @@
           <span class="links"><a href="https://arxiv.org/abs/2207.11740">arXiv</a> &middot; <a href="https://doi.org/10.1051/0004-6361/202243088">DOI</a> &middot; <a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...667A..65K">ADS</a></span></li>
       </ol>
 
+      <!-- ═══ TEAM ═══ -->
+      <h2 id="team">Team</h2>
+
+      <h3>Core team</h3>
+      <!-- Headshots: 240 px square crops in images/team/, from the PI's main website. -->
+      <ul class="people">
+        <li>
+          <img src="images/team/weaver.webp" width="240" height="240" alt="John R. Weaver">
+          <div>
+            <span class="name">John R. Weaver</span>, Principal Investigator
+            <span class="role">Brinson Prize Fellow, MIT Kavli Institute for Astrophysics and Space Research. Designed and leads the program; built COSMOS2020 and the photometric pipeline that produced the candidate sample.</span>
+          </div>
+        </li>
+        <li>
+          <img src="images/team/nezhad.webp" width="240" height="240" alt="Negin Nezhad">
+          <div>
+            <span class="name">Negin Nezhad</span>, graduate student
+            <span class="role">UC Riverside, co-supervised with B. Siana. NIRSpec IFU data reduction for high-redshift sources. Since 2023.</span>
+          </div>
+        </li>
+        <li>
+          <img src="images/team/manesh.webp" width="240" height="240" alt="Faezeh Manesh">
+          <div>
+            <span class="name">Faezeh Manesh</span>, graduate student
+            <span class="role">UC Riverside, co-supervised with B. Siana. Star-formation histories of ultra-luminous galaxies at <span class="nowrap"><i>z</i>&#8239;&gt;&#8239;7</span>. Since 2023.</span>
+          </div>
+        </li>
+        <li>
+          <img src="images/team/henson.webp" width="240" height="240" alt="Lauren Henson">
+          <div>
+            <span class="name">Lauren Henson</span>, graduate student
+            <span class="role">UC Riverside, co-supervised with B. Mobasher. <i>N</i>-body merger simulations for interpreting observations of high-redshift galaxies. Since 2023.</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- ═══ COLLABORATORS: from the previous site's team page (Oct 2026), at the PI's request ═══ -->
+      <h3>Collaborators</h3>
+      <ul class="collab">
+        <li>Gabriel Brammer <span class="inst">DAWN</span></li>
+        <li>Caitlin Casey <span class="inst">UT Austin</span></li>
+        <li>Nima Chartab <span class="inst">Carnegie</span></li>
+        <li>Iary Davidzon <span class="inst">DAWN</span></li>
+        <li>Andreas Faisst <span class="inst">Caltech/IPAC</span></li>
+        <li>Steven Finkelstein <span class="inst">UT Austin</span></li>
+        <li>Seiji Fujimoto <span class="inst">UT Austin</span></li>
+        <li>Katriona Gould <span class="inst">DAWN</span></li>
+        <li>Christopher Hayward</li>
+        <li>Olivier Ilbert <span class="inst">LAM</span></li>
+        <li>Christian Kragh Jespersen <span class="inst">Princeton</span></li>
+        <li>Olivier Kauffmann <span class="inst">LAM</span></li>
+        <li>Georgios Magdis <span class="inst">DAWN</span></li>
+        <li>Henry Joy McCracken <span class="inst">IAP</span></li>
+        <li>Conor McPartland <span class="inst">DAWN</span></li>
+        <li>Bo Milvang-Jensen <span class="inst">DAWN</span></li>
+        <li>Bahram Mobasher <span class="inst">UC Riverside</span></li>
+        <li>Pascal Oesch <span class="inst">Geneva</span></li>
+        <li>David Sanders <span class="inst">IfA Hawaii</span></li>
+        <li>Claudia Scarlata <span class="inst">Minnesota</span></li>
+        <li>Marko Shuntov <span class="inst">DAWN</span></li>
+        <li>Brian Siana <span class="inst">UC Riverside</span></li>
+        <li>Charles Steinhardt <span class="inst">DAWN</span></li>
+        <li>Daniel Stern <span class="inst">JPL</span></li>
+        <li>Istvan Szapudi <span class="inst">IfA Hawaii</span></li>
+        <li>Sune Toft <span class="inst">DAWN</span></li>
+        <li>Francesco Valentino <span class="inst">ESO</span></li>
+        <li>Katherine Whitaker <span class="inst">UMass Amherst</span></li>
+        <li>Lukas Zalesky <span class="inst">IfA Hawaii</span></li>
+      </ul>
+
+      <h3 id="contact">Contact</h3>
+      <p>jrweaver <span class="dim">[at]</span> mit.edu</p>
+
     </div>
   </main>
 
   <footer>
     <div class="wrap">
       <p>Beasts in the Bubbles &middot; JWST Cycle&nbsp;1 GO&nbsp;2659 &middot; PI J.&nbsp;R. Weaver, MIT Kavli Institute for Astrophysics and Space Research</p>
-      <p><a href="https://mast.stsci.edu/search/ui/#/jwst">Data on MAST</a> &middot; <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659">ADS</a> &middot; <a href="team.html#contact">Contact</a></p>
+      <p><a href="https://mast.stsci.edu/search/ui/#/jwst">Data on MAST</a> &middot; <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659">ADS</a> &middot; <a href="#contact">Contact</a></p>
       <!-- Partner logos: add or remove an <li> to change them. -->
       <ul class="partners">
         <li><img src="images/logos/nasa.webp" alt="NASA" loading="lazy"></li>
@@ -141,5 +385,7 @@
     </div>
   </footer>
 
+  <script src="js/nav.js?v=20261215b"></script>
+  <script src="js/cube-explorer.js"></script>
 </body>
 </html>
