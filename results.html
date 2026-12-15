@@ -3,312 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Results &amp; data — Beasts in the Bubbles, JWST GO 2659. Targets, an interactive look inside an IFU cube, findings, figures, and data access.">
+  <meta name="description" content="Results of JWST GO 2659 (BEASTS): targets, Figure 1 of Paper I, the NIRSpec IFU cubes of the three systems with their component spectra, and data access.">
   <title>Results — Beasts in the Bubbles</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <a class="nav-logo" href="index.html" aria-label="Beasts — home">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 27" width="104" height="27" aria-hidden="true">
-          <text x="1" y="22" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="24" fill="#f0f4fa" letter-spacing="-0.3">B</text>
-          <g fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21,6 L25,9 L29,7 L37,9"/>
-            <path d="M22,13 L29,16 L32,14 L36,16"/>
-            <path d="M21,20 L27,23 L31,20 L37,22"/>
-          </g>
-          <text x="40" y="22" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="24" fill="#f0f4fa" letter-spacing="-0.3">ASTS</text>
-        </svg>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="BEASTS, home">
+        <svg class="mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="9.3" cy="13.2" r="2.8"/><circle cx="15" cy="9.5" r="1.9"/><circle cx="14.3" cy="15.8" r="1.2"/></svg>
+        <span class="wordmark">BEASTS</span>
       </a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
-      <ul class="nav-links">
-        <li><a href="index.html#systems">The systems</a></li>
-        <li><a href="survey-design.html">Survey design</a></li>
-        <li><a href="results.html">Results &amp; data</a></li>
-        <li><a href="team.html">Team</a></li>
-      </ul>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="survey-design.html">Observations</a></li>
+          <li><a href="results.html" aria-current="page">Results</a></li>
+          <li><a href="index.html#papers">Publications</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- ═══ PAGE HEADER ═══════════════════════════════════════════════════ -->
-  <div class="page-header">
-    <div class="container">
-      <div class="eyebrow">Results &amp; data</div>
-      <h1>Five candidates, three systems, two impostors</h1>
-      <p>
-        Every candidate had a photometric redshift near 9. Spectra put three of them at
-        <span class="nowrap"><em>z</em>&#8239;=&#8239;7.2&ndash;8.2</span>, each split into two or three components, and the other
-        two below <span class="nowrap"><em>z</em>&#8239;=&#8239;3</span>.
-      </p>
-      <div class="subnav">
-        <a href="#targets">Targets</a>
-        <a href="#explorer">Cube explorer</a>
-        <a href="#findings">Findings</a>
-        <a href="#figures">Figures</a>
-        <a href="#data">Data access</a>
-      </div>
-    </div>
-  </div>
+  <main>
+    <div class="wrap">
 
-  <!-- ═══ TARGETS ════════════════════════════════════════════════════════
-       Values from Table 1 of Paper I (Weaver et al., in prep.).
-  ════════════════════════════════════════════════════════════════════ -->
-  <section id="targets">
-    <div class="container">
-      <h2>Targets</h2>
+      <h1>Results</h1>
+      <p class="sub">From Paper I (Weaver et al., in prep.): <a href="#targets">targets</a> &middot; <a href="#figure-1">Figure&nbsp;1</a> &middot; <a href="#cubes">the cubes</a> &middot; <a href="#data">data access</a></p>
+
+      <!-- ═══ TARGETS: values from Table 1 of Paper I ═══ -->
+      <h2 id="targets">Targets</h2>
       <div class="table-wrap">
-        <table class="t">
+        <table>
           <thead>
             <tr>
-              <th scope="col" style="width:13%">Name</th>
-              <th scope="col" style="width:17%">Nickname</th>
-              <th scope="col" style="width:13%">COSMOS2020 ID</th>
-              <th scope="col" style="width:13%">Other ID</th>
-              <th scope="col" style="width:13%">R.A. (deg)</th>
-              <th scope="col" style="width:11%">Dec. (deg)</th>
-              <th scope="col" style="width:8%" class="r"><span class="math">z</span><sub>spec</sub></th>
-              <th scope="col" style="width:12%" class="r">Components</th>
+              <th scope="col">Name</th>
+              <th scope="col"></th>
+              <th scope="col">COSMOS2020 ID</th>
+              <th scope="col">Other ID</th>
+              <th scope="col" class="r">R.A. (deg)</th>
+              <th scope="col" class="r">Dec. (deg)</th>
+              <th scope="col" class="r"><i>z</i><sub>spec</sub></th>
+              <th scope="col" class="r">Components</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">BEASTS-1</th>
-              <td>Sk&ouml;ll &amp; Hati</td>
-              <td class="num">852845</td>
-              <td class="dim">&mdash;</td>
-              <td class="num">149.712220</td>
-              <td class="num">+2.231987</td>
-              <td class="num r">7.17</td>
-              <td class="num r">2</td>
-            </tr>
-            <tr>
-              <th scope="row">BEASTS-2</th>
-              <td>the Norns</td>
-              <td class="num">978062</td>
-              <td>REBELS-18</td>
-              <td class="num">149.449603</td>
-              <td class="num">+2.345423</td>
-              <td class="num r">7.68</td>
-              <td class="num r">3</td>
-            </tr>
-            <tr>
-              <th scope="row">BEASTS-3</th>
-              <td>Huginn &amp; Muninn</td>
-              <td class="num">564423</td>
-              <td>REBELS-24</td>
-              <td class="num">150.132846</td>
-              <td class="num">+1.963922</td>
-              <td class="num r">8.21</td>
-              <td class="num r">2</td>
-            </tr>
-            <tr class="group-start">
-              <th scope="row" class="dim">Interloper</th>
-              <td class="dim">quiescent</td>
-              <td class="num">441697</td>
-              <td class="dim">&mdash;</td>
-              <td class="num">149.412568</td>
-              <td class="num">+1.844489</td>
-              <td class="num r">1.73</td>
-              <td class="num r">1</td>
-            </tr>
-            <tr>
-              <th scope="row" class="dim">Interloper</th>
-              <td class="dim">quiescent</td>
-              <td class="num">1356755</td>
-              <td class="dim">&mdash;</td>
-              <td class="num">149.356071</td>
-              <td class="num">+2.711469</td>
-              <td class="num r">2.84</td>
-              <td class="num r">1</td>
-            </tr>
+            <tr><th scope="row">BEASTS-1</th><td class="dim"><i>Sk&ouml;ll &amp; Hati</i></td><td>852845</td><td class="dim">&mdash;</td><td class="r">149.712220</td><td class="r">+2.231987</td><td class="r">7.17</td><td class="r">2</td></tr>
+            <tr><th scope="row">BEASTS-2</th><td class="dim"><i>the Norns</i></td><td>978062</td><td>REBELS-18</td><td class="r">149.449603</td><td class="r">+2.345423</td><td class="r">7.68</td><td class="r">3</td></tr>
+            <tr><th scope="row">BEASTS-3</th><td class="dim"><i>Huginn &amp; Muninn</i></td><td>564423</td><td>REBELS-24</td><td class="r">150.132846</td><td class="r">+1.963922</td><td class="r">8.21</td><td class="r">2</td></tr>
+            <tr class="sep"><th scope="row" class="dim">Interloper</th><td class="dim">quiescent</td><td>441697</td><td class="dim">&mdash;</td><td class="r">149.412568</td><td class="r">+1.844489</td><td class="r">1.73</td><td class="r">1</td></tr>
+            <tr><th scope="row" class="dim">Interloper</th><td class="dim">quiescent</td><td>1356755</td><td class="dim">&mdash;</td><td class="r">149.356071</td><td class="r">+2.711469</td><td class="r">2.84</td><td class="r">1</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">
-        Positions are the flux-weighted mean of the component centroids (Weaver et al., in prep.).
-        Candidates were selected from the <em>z</em>&#8239;&ge;&#8239;7.5 sample of Kauffmann et al. (2022),
-        built on COSMOS2020.
+      <p class="small">
+        Positions are flux-weighted means of the component centroids. The candidates come from the
+        <span class="nowrap"><i>z</i>&#8239;&ge;&#8239;7.5</span> sample of Kauffmann et al. (2022), built on COSMOS2020.
       </p>
-    </div>
-  </section>
 
-  <!-- ═══ CUBE EXPLORER ══════════════════════════════════════════════════
-       Driven by js/cube-explorer.js. It runs on a toy model until real
-       cube strips are added; keep the "Toy model" tag until then.
-  ════════════════════════════════════════════════════════════════════ -->
-  <section id="explorer">
-    <div class="container">
-      <h2>Inside a data cube</h2>
-      <p class="section-intro">
-        An IFU cube is a stack of images, one per wavelength. Step through it and the members of a
-        system brighten and fade at different colours.
+      <!-- ═══ FIGURE 1 ═══
+           To add a figure, copy this <figure> block, put the image in images/ and keep the alt text. -->
+      <h2 id="figure-1">Figure 1</h2>
+      <figure>
+        <div class="paper-fig">
+          <img src="images/overview.webp" width="1383" height="1595" loading="lazy"
+               alt="Three rows, one per system. Left: a colour IFU image and a detection image outlining each component. Right: the spectrum of each component and of the whole system from 0.8 to 5.2 microns, with the Lyman break and strong oxygen and hydrogen lines marked.">
+        </div>
+        <figcaption>
+          <b>IFU images and component spectra of the three systems.</b> Left: colour image from the cube
+          (top) and 1&ndash;3&#8239;&micro;m detection image with the component footprints (bottom). Hue is from
+          rest-frame [O&#8239;<span class="sc">iii</span>]+H&beta; (red), 3500&ndash;4300&#8239;&Aring; (green) and
+          1400&ndash;2400&#8239;&Aring; (blue). Right: component spectra and grouped total in <i>f</i><sub>&lambda;</sub>,
+          offset vertically, with 1&sigma; uncertainties (grey). The components of each system have distinct spectra.
+        </figcaption>
+      </figure>
+
+      <!-- ═══ THE CUBES ══════════════════════════════════════════════════════
+           Driven by js/cube-explorer.js from data/cubes/beasts-N.{png,json}, which
+           tools/export_cube_previews.py writes from the reanalysis products.
+      ════════════════════════════════════════════════════════════════════ -->
+      <h2 id="cubes">The cubes</h2>
+      <p>
+        An IFU cube holds an image at every wavelength. Moving through it shows where in each system the
+        light at a given wavelength comes from: below Ly&alpha; the field is dark, in the rest-frame
+        ultraviolet every component is visible, and at [O&#8239;<span class="sc">iii</span>] and H&beta; the
+        components separate by line strength.
       </p>
 
       <div class="explorer" id="cube-explorer">
-        <div class="explorer-head">
-          <div>
-            <div class="eyebrow">Cube explorer</div>
-            <h3>Scrub through wavelength</h3>
-          </div>
-          <span class="model-tag">Toy model at z = 8.2, not data</span>
+        <div role="tablist" aria-label="System">
+          <button type="button" role="tab" aria-selected="true" data-sys="1">BEASTS-1</button>
+          <button type="button" role="tab" aria-selected="false" data-sys="2">BEASTS-2</button>
+          <button type="button" role="tab" aria-selected="false" data-sys="3">BEASTS-3</button>
         </div>
         <div class="explorer-grid">
-          <div class="explorer-img">
-            <canvas role="img" aria-label="Model IFU image"></canvas>
-            <div class="explorer-meta"><span>0.1&Prime; spaxels &middot; 2.4&Prime; field</span><span>Click a spaxel</span></div>
-            <div class="legend">
-              <span><span class="swatch" style="background:var(--blue)"></span>Older companion (A)</span>
-              <span><span class="swatch" style="background:var(--orange)"></span>Burst (B)</span>
-              <span><span class="swatch" style="background:#fff"></span>Selected spaxel</span>
+          <div>
+            <div style="position:relative">
+              <canvas width="40" height="40" role="img" aria-label="IFU image at the selected wavelength"></canvas>
+              <svg class="overlay" viewBox="0 0 40 40" aria-hidden="true" style="position:absolute; inset:0"></svg>
             </div>
+            <p class="imgnote">2.0&Prime; &times; 2.0&Prime; cutout, 0.05&Prime; pixels. Letters mark the component centroids.</p>
           </div>
-          <div class="explorer-spec">
-            <svg class="spectrum" viewBox="0 0 560 210" role="img" aria-label="Spectra of the two model components, with a marker at the current wavelength"></svg>
-            <div class="readout">
-              <span>&lambda;<sub>obs</sub> = <span data-out="obs"></span> &mu;m</span>
-              <span>&lambda;<sub>rest</sub> = <span data-out="rest"></span> &Aring;</span>
-              <span class="where" data-out="where"></span>
+          <div>
+            <svg class="spectrum" viewBox="0 0 600 250" role="img" aria-label="Deblended component spectra, with the selected wavelength marked"></svg>
+            <div class="key"></div>
+            <div class="controls">
+              <button type="button" class="play" aria-pressed="false">Play</button>
+              <input type="range" min="0" max="0" value="0" aria-label="Wavelength">
             </div>
-            <label for="cube-chan">Wavelength channel</label>
-            <input id="cube-chan" type="range" min="0" max="109" value="94">
-            <div class="explorer-buttons">
-              <button type="button" class="play" aria-pressed="false">Play sweep</button>
-              <button type="button" data-jump="0.95">Below Ly&alpha;</button>
-              <button type="button" data-jump="1.6">UV</button>
-              <button type="button" data-jump="rest:0.3728">[O&thinsp;II]</button>
-              <button type="button" data-jump="rest:0.5007">H&beta; + [O&thinsp;III]</button>
-            </div>
-            <p class="explorer-note">
-              Shortward of the Lyman break the field is dark: neutral hydrogen absorbs it all. In the
-              ultraviolet both galaxies shine. At H&beta; + [O&thinsp;III] the young burst lights up, and
-              that difference is how the IFU tells the two apart.
-            </p>
+            <p class="readout"><span>&lambda;<sub>obs</sub> = <span data-out="obs">&ndash;</span>&#8239;&micro;m</span><span>&lambda;<sub>rest</sub> = <span data-out="rest">&ndash;</span>&#8239;&Aring;</span><span data-out="line"></span></p>
           </div>
         </div>
+        <noscript><p class="small">The cube viewer needs JavaScript.</p></noscript>
       </div>
-    </div>
-  </section>
-
-  <!-- ═══ FINDINGS ═══════════════════════════════════════════════════════ -->
-  <section id="findings">
-    <div class="container">
-      <h2>What we found</h2>
-      <div class="findings">
-        <div class="finding">
-          <h3>Close multiples, not single galaxies</h3>
-          Each system resolves into two or three components 0.8&ndash;3.3&thinsp;kpc apart, very likely
-          physically associated.
-        </div>
-        <div class="finding">
-          <h3>Bursts beside older companions</h3>
-          In BEASTS-1 and BEASTS-3, a component that formed most of its stars in the last 10&thinsp;Myr sits
-          within 1&thinsp;kpc of an older, more massive, more oxygen-rich neighbour. An encounter may have
-          set off the burst.
-        </div>
-        <div class="finding">
-          <h3>Why the redshifts came out high</h3>
-          All three show a Ly&alpha; damping wing and no Ly&alpha; emission, which pushed their photometric
-          redshifts up to <em>z</em>&#8239;&asymp;&#8239;9.
-        </div>
-        <div class="finding">
-          <h3>Brighter and heavier in the catalogs</h3>
-          Blended, bursting, and placed too far away, each cataloged system looks brighter and more
-          massive than any of its members. Resolved, each is a typical progenitor of a massive galaxy at
-          <em>z</em>&#8239;&asymp;&#8239;4.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ FIGURES ════════════════════════════════════════════════════════
-       Put PNG/WebP files in images/ and point src at them. Keep alt text.
-       To fill the pending slot, replace the .fig-pending div with
-       <div class="fig-img"><img src="images/sfh.webp" alt="..."></div>
-  ════════════════════════════════════════════════════════════════════ -->
-  <section id="figures">
-    <div class="container">
-      <h2>Key figures</h2>
-
-      <figure class="figure">
-        <div class="fig-img">
-          <img src="images/overview.webp" width="1383" height="1595" loading="lazy"
-               alt="Three rows, one per system. Left: a false-colour IFU image and a detection image outlining each component. Right: the spectrum of each component and of the whole system from 0.8 to 5.2 microns, with the Lyman break and strong oxygen and hydrogen lines marked.">
-        </div>
-        <figcaption>
-          <strong>The three systems and their components.</strong> Images from the cube (left) and the
-          spectrum of each component (right). The components of each system have distinct spectra.
-        </figcaption>
-      </figure>
-
-      <figure class="figure">
-        <div class="fig-pending">Star-formation histories &mdash; coming with Paper I</div>
-        <figcaption>
-          <strong>Bursts and their companions.</strong> Star-formation histories of the components.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ═══ DATA ACCESS ════════════════════════════════════════════════════ -->
-  <section id="data">
-    <div class="container">
-      <h2>Data access</h2>
-      <p class="section-intro">
-        The exclusive access period has ended. Raw and pipeline-reduced data are on MAST.
-        Our fully reduced cubes, component spectra, and measurement catalogs will be released
-        with our first papers, together with the software used to produce them.
+      <p class="small">
+        Images: background-subtracted cubes (v9.1 reduction; Nezhad et al., in prep.), averaged over pairs of
+        channels and shown on one asinh stretch per system, so brightness compares across wavelength.
+        Spectra: the deblended component spectra and grouped total of Paper I, in
+        <i>f</i><sub>&lambda;</sub> (10<sup>&minus;20</sup>&#8239;erg&#8239;s<sup>&minus;1</sup>&#8239;cm<sup>&minus;2</sup>&#8239;&Aring;<sup>&minus;1</sup>).
       </p>
-      <div class="hero-actions" style="margin-bottom:24px;">
-        <a href="https://mast.stsci.edu/search/ui/#/jwst" target="_blank" rel="noopener" class="btn btn-primary">Search MAST for GO&thinsp;2659 &#8599;</a>
-        <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659" target="_blank" rel="noopener" class="btn btn-ghost">ADS &#8599;</a>
-      </div>
-      <div class="callout">
-        The parent photometric catalog is <strong style="color:var(--white);">COSMOS2020</strong>
-        (Weaver et al. 2022, ApJS 258, 11), publicly available via
-        <a href="https://cosmos.astro.caltech.edu" target="_blank" rel="noopener">cosmos.astro.caltech.edu</a>
-        and CDS/VizieR. For questions about the data or reduction, contact the PI via the
-        <a href="team.html">Team page</a>.
-      </div>
-    </div>
-  </section>
 
-  <section class="pager-section">
-    <div class="container">
-      <div class="pager">
-        <a class="prev" href="survey-design.html"><span class="pager-label">&larr; Previous</span>Survey design</a>
-        <a class="next" href="team.html"><span class="pager-label">Next &rarr;</span>Team</a>
-      </div>
+      <!-- ═══ DATA ACCESS ═══ -->
+      <h2 id="data">Data access</h2>
+      <p>
+        The exclusive access period has ended. Raw and pipeline-processed data are available from
+        <a href="https://mast.stsci.edu/search/ui/#/jwst">MAST</a> (program 2659). Our reduced cubes, component
+        spectra and measurement catalogs will be released with the first papers, together with the software
+        used to produce them.
+      </p>
+      <p>
+        The parent photometric catalog, COSMOS2020 (Weaver et al. 2022), is public at
+        <a href="https://cosmos.astro.caltech.edu">cosmos.astro.caltech.edu</a> and through CDS/VizieR.
+        Questions about the data: see <a href="team.html#contact">Contact</a>.
+      </p>
+
     </div>
-  </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <p>
-        <strong>Beasts in the Bubbles</strong>
-        &nbsp;&middot;&nbsp; JWST Cycle&thinsp;1 GO&thinsp;2659 &nbsp;&middot;&nbsp; NIRSpec/IFU &nbsp;&middot;&nbsp; COSMOS
-      </p>
-      <p>
-        PI: J.&thinsp;R. Weaver &nbsp;&middot;&nbsp; MIT Kavli Institute for Astrophysics and Space Research
-        &nbsp;&middot;&nbsp; <a href="https://mast.stsci.edu/search/ui/#/jwst" target="_blank" rel="noopener">Data on MAST</a>
-        &nbsp;&middot;&nbsp; <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659" target="_blank" rel="noopener">ADS</a>
-        &nbsp;&middot;&nbsp; <a href="team.html#contact">Contact</a>
-      </p>
+    <div class="wrap">
+      <p>Beasts in the Bubbles &middot; JWST Cycle&nbsp;1 GO&nbsp;2659 &middot; PI J.&nbsp;R. Weaver, MIT Kavli Institute for Astrophysics and Space Research</p>
+      <p><a href="https://mast.stsci.edu/search/ui/#/jwst">Data on MAST</a> &middot; <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659">ADS</a> &middot; <a href="team.html#contact">Contact</a></p>
       <!-- Partner logos: add or remove an <li> to change them. -->
       <ul class="partners">
-        <li><img src="images/logos/nasa.webp" alt="NASA" height="56" loading="lazy"></li>
-        <li><img src="images/logos/mit.svg" alt="Massachusetts Institute of Technology" height="40" loading="lazy"></li>
-        <li><img src="images/logos/dawn.webp" alt="Cosmic Dawn Center (DAWN)" height="40" loading="lazy"></li>
-        <li><img src="images/logos/ucr.webp" alt="University of California, Riverside" height="56" loading="lazy"></li>
+        <li><img src="images/logos/nasa.webp" alt="NASA" loading="lazy"></li>
+        <li><img src="images/logos/mit.svg" alt="Massachusetts Institute of Technology" loading="lazy"></li>
+        <li><img src="images/logos/dawn.webp" alt="Cosmic Dawn Center (DAWN)" loading="lazy"></li>
+        <li><img src="images/logos/ucr.webp" alt="University of California, Riverside" loading="lazy"></li>
       </ul>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
   <script src="js/cube-explorer.js"></script>
 </body>
 </html>

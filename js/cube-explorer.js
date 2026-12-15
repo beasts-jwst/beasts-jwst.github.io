@@ -1,154 +1,245 @@
-/* Beasts in the Bubbles — cube explorer
+/* Beasts in the Bubbles — cube viewer
  *
- * Steps through an IFU cube one wavelength channel at a time.
- * Currently driven by a TOY two-component model (not data): an older
- * continuum-dominated companion (A) and a young burst with strong
- * Hβ + [O III] (B) at z = 8.2. To show a real system, replace model()
- * with a loader for a pre-rendered cube; the drawing code only needs
- * lam[], sA[], sB[], gA[], gB[] in the same shapes.
+ * Shows the NIRSpec IFU cubes of the three systems one wavelength bin at a time, next to the
+ * deblended component spectra of Paper I. Data: data/cubes/beasts-N.png (greyscale sprite, one
+ * tile per bin) and beasts-N.json (bin wavelengths, geometry, component positions, compass,
+ * spectra), written by tools/export_cube_previews.py.
  */
 (function () {
   const root = document.getElementById('cube-explorer');
   if (!root) return;
 
-  const SVGNS = 'http://www.w3.org/2000/svg';
+  const NS = 'http://www.w3.org/2000/svg';
+  const COL = { A: '#4169e1', B: '#ff8c00', C: '#2e9e52', total: '#c3c7cd' };
+  // rest-frame vacuum wavelengths [Å]
+  const MARKS = [['Lyα', 1215.67], ['C III]', 1908.7], ['[O II]', 3728.5], ['Hγ', 4341.7], ['Hβ+[O III]', 4935]];
+  const LINES = [['C III] λ1909', 1908.7], ['[O II] λ3727', 3728.5], ['[Ne III] λ3869', 3869.9], ['Hδ', 4102.9],
+                 ['Hγ', 4341.7], ['Hβ', 4862.7], ['[O III] λ4959', 4960.3], ['[O III] λ5007', 5008.2]];
 
-  function model() {
-    const Z = 8.2;                 // toy redshift
-    const N = 110;                 // wavelength channels
-    const L0 = 0.8, L1 = 5.2;      // um, observed
-    const NP = 24;                 // spaxels per side, 0.1 arcsec each
-    const lam = [];                // um, observed
-    for (let i = 0; i < N; i++) lam.push(L0 + (L1 - L0) * i / (N - 1));
-    const obs = (rest) => rest * (1 + Z);   // um, rest -> observed
-    const lyaObs = obs(0.12157), balObs = obs(0.3646);   // um
-    const cont = (l, amp, beta, bal) => {
-      const t = Math.min(1, Math.max(0, (l - lyaObs) / 0.06));   // soft damped edge, 0.06 um wide
-      return amp * Math.pow(l / 1.5, beta) * t * (l > balObs ? bal : 1);
-    };
-    // Gaussian line at R ~ 100; c in um, f in arbitrary f_lambda * um
-    const gl = (l, c, f) => { const s = c / (100 * 2.355); return f * Math.exp(-0.5 * ((l - c) / s) ** 2) / (s * 2.5066); };
-    const rest = [0.3728, 0.43405, 0.48613, 0.49589, 0.50070];   // um: [O II], Hγ, Hβ, [O III] 4959, 5007
-    const lines = (l, k) => rest.reduce((acc, r, j) => acc + gl(l, obs(r), k[j]), 0);
-    const kA = [0.003, 0.0015, 0.004, 0.004, 0.012];
-    const kB = [0.004, 0.005, 0.012, 0.017, 0.05];
-    const sA = lam.map((l) => cont(l, 1.0, -1.6, 1.4) + lines(l, kA));   // f_lambda, arbitrary
-    const sB = lam.map((l) => cont(l, 0.6, -2.4, 1.0) + lines(l, kB));
-    const g = (x, y, cx, cy) => Math.exp(-0.5 * ((x - cx) ** 2 + (y - cy) ** 2) / (1.4 * 1.4));   // PSF sigma 1.4 pix
-    const gA = [], gB = [];
-    for (let y = 0; y < NP; y++) for (let x = 0; x < NP; x++) { gA.push(g(x, y, 11.0, 13.0)); gB.push(g(x, y, 13.2, 10.6)); }
-    let gmax = 0;
-    const cmax = sA.map((a, i) => {
-      let m = 0;
-      for (let p = 0; p < gA.length; p++) m = Math.max(m, a * gA[p] + sB[i] * gB[p]);
-      gmax = Math.max(gmax, m);
-      return m;
-    });
-    return { Z, N, L0, L1, NP, lam, sA, sB, gA, gB, cmax, gmax, obs };
-  }
-
-  const m = model();
+  const tabs = Array.from(root.querySelectorAll('[role=tab]'));
   const canvas = root.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  canvas.width = m.NP; canvas.height = m.NP;
-  const img = ctx.createImageData(m.NP, m.NP);
+  const overlay = root.querySelector('svg.overlay');
+  const plot = root.querySelector('svg.spectrum');
+  const key = root.querySelector('.key');
   const slider = root.querySelector('input[type=range]');
-  const svg = root.querySelector('svg.spectrum');
-  const out = {
-    obs: root.querySelector('[data-out=obs]'),
-    rest: root.querySelector('[data-out=rest]'),
-    where: root.querySelector('[data-out=where]'),
-  };
   const playBtn = root.querySelector('button.play');
+  const out = { obs: root.querySelector('[data-out=obs]'), rest: root.querySelector('[data-out=rest]'),
+                line: root.querySelector('[data-out=line]') };
 
-  let chan = Math.round((m.obs(0.5007) - m.L0) / (m.L1 - m.L0) * (m.N - 1));
-  let sel = 10 * m.NP + 13;
+  const cache = {};
+  let S = null;         // current system: meta + decoded sprite
+  let bin = 0;
   let timer = null;
-  slider.max = String(m.N - 1);
+  let img = null;
 
-  // Spectrum axes: x in um -> svg px, y in arbitrary flux -> svg px
-  const X = (l) => 40 + (l - m.L0) / (m.L1 - m.L0) * 500;
-  const Y = (f) => 180 - Math.min(f, 1.6) / 1.6 * 150;
-  const el = (name, attrs, text) => {
-    const e = document.createElementNS(SVGNS, name);
+  function el(parent, name, attrs, text) {
+    const e = document.createElementNS(NS, name);
     for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text) e.textContent = text;
-    svg.appendChild(e);
+    if (text != null) e.textContent = text;
+    parent.appendChild(e);
     return e;
-  };
-  const pts = (s) => s.map((f, i) => X(m.lam[i]).toFixed(1) + ',' + Y(f).toFixed(1)).join(' ');
+  }
 
-  el('line', { x1: 40, y1: 180, x2: 540, y2: 180, stroke: 'rgba(185,167,252,0.35)' });
-  [1, 2, 3, 4, 5].forEach((t) => el('text', { x: X(t), y: 198, class: 'tick', 'text-anchor': 'middle' }, String(t)));
-  [['Lyα', 0.12157], ['[O II]', 0.3728], ['Hγ', 0.43405], ['Hβ + [O III]', 0.4934]].forEach(([label, r]) => {
-    const x = X(m.obs(r));
-    el('line', { x1: x, y1: 28, x2: x, y2: 180, stroke: 'rgba(255,255,255,0.12)', 'stroke-dasharray': '2 3' });
-    el('text', { x, y: 20, class: 'linelabel', 'text-anchor': 'middle' }, label);
-  });
-  el('text', { x: 290, y: 208, class: 'tick', 'text-anchor': 'middle' }, 'observed wavelength (μm)');
-  el('polyline', { points: pts(m.sA), fill: 'none', stroke: '#4f8cff', 'stroke-width': 1.6 });
-  el('polyline', { points: pts(m.sB), fill: 'none', stroke: '#f5a524', 'stroke-width': 1.6 });
-  const selLine = el('polyline', { fill: 'none', stroke: '#ffffff', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' });
-  const cursor = el('line', { y1: 26, y2: 182, stroke: '#b9a7fc', 'stroke-width': 2 });
+  function load(n) {
+    if (cache[n]) return cache[n];
+    const meta = fetch('data/cubes/beasts-' + n + '.json').then((r) => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    });
+    const sprite = new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = im.naturalWidth; c.height = im.naturalHeight;
+        const cx = c.getContext('2d');
+        cx.drawImage(im, 0, 0);
+        const d = cx.getImageData(0, 0, c.width, c.height).data;
+        const g = new Uint8Array(c.width * c.height);
+        for (let i = 0; i < g.length; i++) g[i] = d[4 * i];
+        resolve({ grey: g, width: c.width });
+      };
+      im.onerror = reject;
+      im.src = 'data/cubes/beasts-' + n + '.png';
+    });
+    cache[n] = Promise.all([meta, sprite]).then(([m, s]) => Object.assign(m, s));
+    return cache[n];
+  }
+
+  // ── spectrum panel ──
+  const P = { x0: 52, x1: 592, y0: 22, y1: 214, l0: 0.75, l1: 5.25 };   // svg px; um
+  let X, Y, cursor;
+
+  function drawPlot() {
+    plot.textContent = '';
+    X = (l) => P.x0 + (l - P.l0) / (P.l1 - P.l0) * (P.x1 - P.x0);
+    // y range from the rest-UV continuum of the total (as in Fig. 1): strong lines run off the top
+    const lya = 0.12157 * (1 + S.z);                                // um, observed
+    const uv = S.spec.total.filter((v, i) => v != null && S.spec_wave[i] > 1.03 * lya && S.spec_wave[i] < 3.0)
+      .sort((a, b) => a - b);
+    const top = 1.6 * uv[Math.floor(0.95 * (uv.length - 1))];
+    const bot = -0.08 * top;
+    Y = (f) => P.y1 - (Math.max(bot - top, Math.min(3 * top, f)) - bot) / (top - bot) * (P.y1 - P.y0);
+    const clip = 'clip-' + S.name;
+    el(el(plot, 'clipPath', { id: clip }), 'rect', { x: P.x0, y: P.y0, width: P.x1 - P.x0, height: P.y1 - P.y0 });
+
+    el(plot, 'line', { x1: P.x0, x2: P.x1, y1: Y(0), y2: Y(0), stroke: '#3a3f48', 'stroke-dasharray': '3 3' });
+    el(plot, 'line', { x1: P.x0, x2: P.x1, y1: P.y1, y2: P.y1, stroke: '#5a606b' });
+    el(plot, 'line', { x1: P.x0, x2: P.x0, y1: P.y0, y2: P.y1, stroke: '#5a606b' });
+    for (let t = 1; t <= 5; t++) {
+      el(plot, 'line', { x1: X(t), x2: X(t), y1: P.y1, y2: P.y1 + 4, stroke: '#5a606b' });
+      el(plot, 'text', { x: X(t), y: P.y1 + 17, 'text-anchor': 'middle' }, String(t));
+    }
+    el(plot, 'text', { x: (P.x0 + P.x1) / 2, y: P.y1 + 34, 'text-anchor': 'middle' }, 'Observed wavelength (μm)');
+    const step = niceStep(top / 4);
+    for (let v = step; v < top; v += step) {
+      el(plot, 'line', { x1: P.x0 - 4, x2: P.x0, y1: Y(v), y2: Y(v), stroke: '#5a606b' });
+      el(plot, 'text', { x: P.x0 - 7, y: Y(v) + 4, 'text-anchor': 'end' }, fmt(v));
+    }
+    el(plot, 'text', { x: 12, y: (P.y0 + P.y1) / 2, 'text-anchor': 'middle',
+                       transform: 'rotate(-90 12 ' + (P.y0 + P.y1) / 2 + ')' }, 'fλ');
+
+    for (const [name, rest] of MARKS) {
+      const x = X(rest * (1 + S.z) / 1e4);   // um, observed
+      if (x < P.x0 || x > P.x1) continue;
+      el(plot, 'line', { x1: x, x2: x, y1: P.y0 + 4, y2: P.y1, stroke: '#3a3f48', 'stroke-dasharray': '1 3' });
+      el(plot, 'text', { x, y: P.y0 - 4, 'text-anchor': 'middle', class: 'lbl' }, name);
+    }
+
+    cursor = el(plot, 'rect', { y: P.y0, height: P.y1 - P.y0, fill: 'rgba(241,242,244,0.12)' });
+    const labs = Object.keys(S.spec);
+    for (const lab of ['total', ...labs.filter((l) => l !== 'total')]) {
+      el(plot, 'path', { d: path(S.spec_wave, S.spec[lab]), fill: 'none', stroke: COL[lab], 'clip-path': 'url(#' + clip + ')',
+                         'stroke-width': lab === 'total' ? 1 : 1.4, 'stroke-linejoin': 'round' });
+    }
+
+    key.textContent = '';
+    for (const lab of [...labs.filter((l) => l !== 'total'), 'total']) {
+      const s = document.createElement('span');
+      const i = document.createElement('i');
+      i.style.background = COL[lab];
+      s.appendChild(i);
+      s.appendChild(document.createTextNode(lab === 'total' ? 'total' : S.name + lab));
+      key.appendChild(s);
+    }
+  }
+
+  function path(w, f) {
+    let d = '', pen = false;
+    for (let i = 0; i < w.length; i++) {
+      if (f[i] == null || w[i] == null || w[i] < P.l0 || w[i] > P.l1) { pen = false; continue; }
+      d += (pen ? 'L' : 'M') + X(w[i]).toFixed(1) + ',' + Y(f[i]).toFixed(1);
+      pen = true;
+    }
+    return d;
+  }
+
+  function niceStep(x) {
+    const p = Math.pow(10, Math.floor(Math.log10(x)));
+    return [1, 2, 5, 10].map((k) => k * p).find((s) => s >= x);
+  }
+  function fmt(v) { return Math.abs(v) >= 10 ? v.toFixed(0) : v.toPrecision(2).replace(/\.?0+$/, ''); }
+
+  // ── image panel ──
+  function drawOverlay() {
+    overlay.textContent = '';
+    const c = Object.values(S.components);
+    const mx = c.reduce((a, p) => a + p[0], 0) / c.length, my = c.reduce((a, p) => a + p[1], 0) / c.length;
+    for (const lab in S.components) {
+      const [x, y] = S.components[lab].map((v) => v + 0.5);   // pixel centre
+      let dx = x - (mx + 0.5), dy = y - (my + 0.5);
+      const r = Math.hypot(dx, dy);
+      if (r < 1.5) { dx = -1; dy = 0; } else { dx /= r; dy /= r; }   // a central component: label to the side
+      el(overlay, 'line', { x1: x + 2 * dx, y1: y + 2 * dy, x2: x + 4 * dx, y2: y + 4 * dy,
+                            stroke: COL[lab], 'stroke-width': 0.45 });
+      el(overlay, 'text', { x: x + 5.6 * dx, y: y + 5.6 * dy + 0.8, 'text-anchor': 'middle', fill: COL[lab],
+                            'font-size': 2.6, 'font-weight': 600, stroke: '#000', 'stroke-width': 0.5,
+                            'paint-order': 'stroke' }, lab);
+    }
+    const o = [35.5, 35.5], L = 3.2;
+    for (const k of ['N', 'E']) {
+      const [ux, uy] = S.compass[k];
+      el(overlay, 'line', { x1: o[0], y1: o[1], x2: o[0] + L * ux, y2: o[1] + L * uy, stroke: '#c3c7cd', 'stroke-width': 0.3 });
+      el(overlay, 'text', { x: o[0] + (L + 1.4) * ux, y: o[1] + (L + 1.4) * uy + 0.6, 'text-anchor': 'middle',
+                            fill: '#c3c7cd', 'font-size': 1.8 }, k);
+    }
+    // 0.5 arcsec scale bar
+    const px = 0.5 / S.pixscale_arcsec;
+    el(overlay, 'line', { x1: 2, x2: 2 + px, y1: 37.5, y2: 37.5, stroke: '#c3c7cd', 'stroke-width': 0.3 });
+    el(overlay, 'text', { x: 2 + px / 2, y: 36.4, 'text-anchor': 'middle', fill: '#c3c7cd', 'font-size': 1.8 }, '0.5″');
+  }
 
   function draw() {
-    const fa = m.sA[chan], fb = m.sB[chan];
-    const norm = Math.max(m.cmax[chan], 0.08 * m.gmax);
-    for (let p = 0; p < m.gA.length; p++) {
-      const x = p % m.NP, y = Math.floor(p / m.NP);
-      const ia = fa * m.gA[p], ib = fb * m.gB[p];
-      const h = Math.sin(x * 12.9898 + y * 78.233 + chan * 37.719) * 43758.5453;
-      const n = (h - Math.floor(h) - 0.5) * 0.05;   // faint fixed noise, for texture only
-      const v = Math.min(1, Math.sqrt(Math.max(0, (ia + ib) / norm + n)));
-      const fr = ib / (ia + ib + 1e-12);            // fraction of light from the burst
-      const o = p * 4;
-      img.data[o] = v * (79 + fr * (245 - 79));
-      img.data[o + 1] = v * (140 + fr * (165 - 140));
-      img.data[o + 2] = v * (255 + fr * (36 - 255));
-      img.data[o + 3] = 255;
-      if (p === sel) { img.data[o] = 255; img.data[o + 1] = 255; img.data[o + 2] = 255; }
+    const n = S.side, r = Math.floor(bin / S.ncol), c = bin % S.ncol;
+    for (let y = 0; y < n; y++) {
+      const row = (r * n + y) * S.width + c * n;
+      for (let x = 0; x < n; x++) {
+        const v = S.grey[row + x], o = 4 * (y * n + x);
+        img.data[o] = img.data[o + 1] = img.data[o + 2] = v;
+        img.data[o + 3] = 255;
+      }
     }
     ctx.putImageData(img, 0, 0);
 
-    const l = m.lam[chan];   // um, observed
-    cursor.setAttribute('x1', X(l)); cursor.setAttribute('x2', X(l));
-    selLine.setAttribute('points', pts(m.sA.map((a, i) => (a * m.gA[sel] + m.sB[i] * m.gB[sel]) * 1.5)));
-    slider.value = String(chan);
-    out.obs.textContent = l.toFixed(2);
-    out.rest.textContent = String(Math.round(l / (1 + m.Z) * 1e4));   // Å, rest frame
-    out.where.textContent = l < m.obs(0.12157) ? 'shortward of Lyα: absorbed'
-      : Math.abs(l - m.obs(0.4934)) < 0.12 ? 'Hβ + [O III]'
-      : Math.abs(l - m.obs(0.3728)) < 0.06 ? '[O II]' : 'continuum';
-    canvas.setAttribute('aria-label', 'Model IFU image at ' + l.toFixed(2) +
-      ' micron. Blue is the older component, orange the burst.');
+    const lam = S.lam[bin];                                         // um, observed
+    const lo = bin > 0 ? (S.lam[bin - 1] + lam) / 2 : lam - (S.lam[1] - lam) / 2;
+    const hi = bin < S.nbins - 1 ? (S.lam[bin + 1] + lam) / 2 : lam + (lam - S.lam[bin - 1]) / 2;
+    cursor.setAttribute('x', X(lo).toFixed(1));
+    cursor.setAttribute('width', Math.max(1.5, X(hi) - X(lo)).toFixed(1));
+    slider.value = String(bin);
+
+    const rest = lam / (1 + S.z) * 1e4;                             // Å
+    out.obs.textContent = lam.toFixed(3);
+    out.rest.textContent = String(Math.round(rest));
+    const tol = Math.max(15, 0.6 * (hi - lo) / (1 + S.z) * 1e4);    // Å, rest
+    const hit = LINES.find(([, l]) => Math.abs(rest - l) < tol);
+    out.line.textContent = rest < 1215.67 ? 'below Lyα' : hit ? hit[0] : '';
+    out.line.hidden = !out.line.textContent;
+    canvas.setAttribute('aria-label', S.name + ' IFU image at ' + lam.toFixed(2) + ' micron observed, ' +
+                        Math.round(rest) + ' Å rest frame');
+  }
+
+  function nearestBin(restA) {
+    const l = restA * (1 + S.z) / 1e4;
+    let best = 0;
+    S.lam.forEach((v, i) => { if (Math.abs(v - l) < Math.abs(S.lam[best] - l)) best = i; });
+    return best;
+  }
+
+  function show(n) {
+    const keepRest = S ? S.lam[bin] / (1 + S.z) * 1e4 : 5008.2;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.sys === n)));
+    load(n).then((s) => {
+      S = s;
+      canvas.width = canvas.height = S.side;
+      img = ctx.createImageData(S.side, S.side);
+      slider.max = String(S.nbins - 1);
+      bin = nearestBin(keepRest);
+      drawPlot();
+      drawOverlay();
+      draw();
+    }).catch(() => {
+      root.querySelector('.explorer-grid').innerHTML =
+        '<p class="small">The cube data could not be loaded.</p>';
+    });
   }
 
   function stop() {
-    if (timer) { clearInterval(timer); timer = null; }
-    playBtn.textContent = 'Play sweep';
+    if (timer) clearInterval(timer);
+    timer = null;
+    playBtn.textContent = 'Play';
     playBtn.setAttribute('aria-pressed', 'false');
   }
 
-  slider.addEventListener('input', () => { chan = Number(slider.value); draw(); });
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.sys)));
+  slider.addEventListener('input', () => { if (S) { bin = Number(slider.value); draw(); } });
   playBtn.addEventListener('click', () => {
     if (timer) { stop(); return; }
-    timer = setInterval(() => { chan = (chan + 1) % m.N; draw(); }, 90);
+    if (!S) return;
+    timer = setInterval(() => { bin = (bin + 1) % S.nbins; draw(); }, 70);
     playBtn.textContent = 'Pause';
     playBtn.setAttribute('aria-pressed', 'true');
   });
-  root.querySelectorAll('button[data-jump]').forEach((b) => {
-    b.addEventListener('click', () => {
-      const v = b.getAttribute('data-jump');
-      const l = v.startsWith('rest:') ? m.obs(Number(v.slice(5))) : Number(v);   // um
-      chan = Math.round((l - m.L0) / (m.L1 - m.L0) * (m.N - 1));
-      draw();
-    });
-  });
-  canvas.addEventListener('click', (e) => {
-    const r = canvas.getBoundingClientRect();
-    const x = Math.floor((e.clientX - r.left) / r.width * m.NP);
-    const y = Math.floor((e.clientY - r.top) / r.height * m.NP);
-    if (x >= 0 && x < m.NP && y >= 0 && y < m.NP) { sel = y * m.NP + x; draw(); }
-  });
-  draw();
+
+  show('1');
 })();

@@ -3,311 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BEASTS, JWST GO 2659. NIRSpec IFU spectroscopy resolves three of the brightest galaxy candidates at z = 7.2–8.2 into close groups of two or three, and shows two more to be lower-redshift interlopers.">
+  <meta name="description" content="BEASTS (JWST GO 2659): NIRSpec IFU spectroscopy of five luminous z ≈ 9 galaxy candidates in COSMOS. Three are close groups of galaxies at z = 7.17–8.21; two are quiescent galaxies at z = 1.73 and 2.84.">
   <title>BEASTS — JWST GO 2659</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <nav>
-    <div class="nav-inner">
-      <a class="nav-logo" href="index.html" aria-label="Beasts — home">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 27" width="104" height="27" aria-hidden="true">
-          <text x="1" y="22" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="24" fill="#f0f4fa" letter-spacing="-0.3">B</text>
-          <g fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21,6 L25,9 L29,7 L37,9"/>
-            <path d="M22,13 L29,16 L32,14 L36,16"/>
-            <path d="M21,20 L27,23 L31,20 L37,22"/>
-          </g>
-          <text x="40" y="22" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="24" fill="#f0f4fa" letter-spacing="-0.3">ASTS</text>
-        </svg>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="BEASTS, home">
+        <svg class="mark" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="9.3" cy="13.2" r="2.8"/><circle cx="15" cy="9.5" r="1.9"/><circle cx="14.3" cy="15.8" r="1.2"/></svg>
+        <span class="wordmark">BEASTS</span>
       </a>
-      <button class="nav-toggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
-      <ul class="nav-links">
-        <li><a href="index.html#systems">The systems</a></li>
-        <li><a href="survey-design.html">Survey design</a></li>
-        <li><a href="results.html">Results &amp; data</a></li>
-        <li><a href="team.html">Team</a></li>
-      </ul>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Overview</a></li>
+          <li><a href="survey-design.html">Observations</a></li>
+          <li><a href="results.html">Results</a></li>
+          <li><a href="index.html#papers">Publications</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+      </nav>
     </div>
-  </nav>
+  </header>
 
-  <!-- ═══ NEWS BANNER ═══════════════════════════════════════════════════
-       Edit the text and href below. To hide, add style="display:none".
+  <!-- ═══ NEWS ═══════════════════════════════════════════════════════════
+       Edit the date, text and link below. To hide, add style="display:none".
   ════════════════════════════════════════════════════════════════════ -->
-  <div class="news-banner">
-    <span class="news-badge">New</span>
-    JWST Cycle&thinsp;5: <a href="#next">GO&thinsp;11286 approved &mdash; taking the hunt to Euclid-selected <em>z</em>&#8239;&sim;&#8239;9 galaxies</a>
+  <div class="news">
+    <div class="wrap">
+      <time datetime="2026-03">Mar 2026</time>JWST Cycle&nbsp;5 program GO&nbsp;11286 approved: NIRSpec IFU spectroscopy of seven Euclid-selected candidates at <span class="nowrap"><i>z</i>&#8239;&sim;&#8239;9</span>. <a href="#next">Details</a>
+    </div>
   </div>
 
-  <!-- ═══ HERO ════════════════════════════════════════════════════════ -->
-  <section class="hero">
-    <div class="container">
-      <div class="eyebrow">Beasts in the Bubbles &middot; JWST Cycle&thinsp;1 &middot; GO&thinsp;2659 &middot; NIRSpec IFU</div>
-      <h1>Three of the brightest galaxies at <span class="nowrap"><em>z</em>&#8239;&asymp;&#8239;8</span> turned out to be close groups.</h1>
-      <p class="lead">
-        We pointed JWST&rsquo;s integral field spectrograph at five of the most luminous early-galaxy
-        candidates in the COSMOS field. Three are galaxies seen about 600 to 730 million years after
-        the Big Bang, each resolved into two or three members. The other two are much closer galaxies
-        in disguise.
+  <main>
+    <div class="wrap">
+
+      <h1>Beasts in the Bubbles</h1>
+      <p class="sub">JWST Cycle&nbsp;1 program GO&nbsp;2659 &middot; NIRSpec integral field spectroscopy of luminous galaxy candidates at <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span> in the COSMOS field</p>
+
+      <p class="intro">
+        BEASTS observed five of the most luminous <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span> galaxy
+        candidates in COSMOS with the NIRSpec integral field unit and the prism (0.6&ndash;5.3&#8239;&micro;m).
+        Three lie at <span class="nowrap"><i>z</i>&#8239;=&#8239;7.17&ndash;8.21</span>, about 600&ndash;730 million
+        years after the Big Bang, and each resolves into two or three galaxies. The other two are quiescent
+        galaxies at <span class="nowrap"><i>z</i>&#8239;=&#8239;1.73</span> and 2.84.
       </p>
-      <div class="hero-actions">
-        <a href="#systems" class="btn btn-primary">Meet the systems</a>
-        <a href="results.html#explorer" class="btn btn-ghost">Explore a data cube</a>
-      </div>
-    </div>
-  </section>
 
-  <!-- ═══ THE THREE SYSTEMS ════════════════════════════════════════════ -->
-  <section id="systems">
-    <div class="container">
-      <div class="systems-head">
-        <h2>The three systems</h2>
-        <p>Images from the IFU cube &middot; red: [O&thinsp;III]+H&beta; &middot; green: optical &middot; blue: UV</p>
-      </div>
-      <div class="systems">
+      <figure>
+        <div class="triptych">
+          <a href="results.html#figure-1"><img src="images/beasts-1.webp" width="600" height="600"
+             alt="Colour IFU image of BEASTS-1 at z = 7.17: two overlapping components, one redder from strong oxygen emission, with a faint unrelated foreground galaxy below."></a>
+          <a href="results.html#figure-1"><img src="images/beasts-2.webp" width="600" height="600"
+             alt="Colour IFU image of BEASTS-2 at z = 7.68: three components along a diagonal line, the lowest pinker and the highest bluer."></a>
+          <a href="results.html#figure-1"><img src="images/beasts-3.webp" width="600" height="600"
+             alt="Colour IFU image of BEASTS-3 at z = 8.21: two tightly overlapping components, one bluer and one redder."></a>
+        </div>
+        <figcaption>
+          <b>The three systems.</b> Colour images from the IFU cubes: rest-frame [O&#8239;<span class="sc">iii</span>]+H&beta;
+          (red), 3500&ndash;4300&#8239;&Aring; (green) and 1400&ndash;2400&#8239;&Aring; (blue). From Fig.&nbsp;1 of
+          Weaver et al. (in prep.).
+        </figcaption>
+      </figure>
 
-        <a class="sys" href="results.html#targets">
-          <img src="images/beasts-1.webp" width="600" height="600" loading="lazy"
-               alt="False-colour IFU image of BEASTS-1: two overlapping components, one redder from strong oxygen emission, with a faint unrelated foreground galaxy below.">
-          <div class="sys-body">
-            <div class="sys-id">BEASTS-1</div>
-            <h3>Sk&ouml;ll &amp; Hati</h3>
-            <div class="sys-facts"><span><em>z</em> = 7.17</span><span>2 components</span></div>
-            <p class="sys-desc">A young starburst less than 1&thinsp;kpc from an older, more massive companion.</p>
-            <p class="sys-myth">Named for the wolves that chase the Sun and the Moon.</p>
-          </div>
-        </a>
-
-        <a class="sys" href="results.html#targets">
-          <img src="images/beasts-2.webp" width="600" height="600" loading="lazy"
-               alt="False-colour IFU image of BEASTS-2: three components strung along a diagonal line, the lowest pinker and the highest bluer.">
-          <div class="sys-body">
-            <div class="sys-id">BEASTS-2 &middot; REBELS-18</div>
-            <h3>The Norns</h3>
-            <div class="sys-facts"><span><em>z</em> = 7.68</span><span>3 components</span></div>
-            <p class="sys-desc">Three components spread over 3.3&thinsp;kpc, each with its own spectrum.</p>
-            <p class="sys-myth">Named for the three who tend the world tree.</p>
-          </div>
-        </a>
-
-        <a class="sys" href="results.html#targets">
-          <img src="images/beasts-3.webp" width="600" height="600" loading="lazy"
-               alt="False-colour IFU image of BEASTS-3: two tightly overlapping components, one bluer and one redder.">
-          <div class="sys-body">
-            <div class="sys-id">BEASTS-3 &middot; REBELS-24</div>
-            <h3>Huginn &amp; Muninn</h3>
-            <div class="sys-facts"><span><em>z</em> = 8.21</span><span>2 components</span></div>
-            <p class="sys-desc">A young starburst less than 1&thinsp;kpc from an older, more massive companion.</p>
-            <p class="sys-myth">Named for Odin&rsquo;s ravens, Thought and Memory.</p>
-          </div>
-        </a>
-
-      </div>
-      <p class="interlopers">
-        <strong>And two impostors.</strong> The other candidates, COSMOS2020 441697 and 1356755, are
-        quiescent galaxies at <em>z</em>&#8239;=&#8239;1.73 and 2.84. Their old stars mimicked the
-        signature of a galaxy at <em>z</em>&#8239;&asymp;&#8239;9.
+      <h2>Summary of results</h2>
+      <ol class="results">
+        <li>Each system resolves into two or three components spread over 0.8&ndash;3.3&#8239;kpc in projection, very likely physically associated.</li>
+        <li>In BEASTS-1 and BEASTS-3, a component that formed most of its stars in the last 10&#8239;Myr lies within 1&#8239;kpc of an older, more massive and more oxygen-rich companion. An encounter between them may have triggered the burst.</li>
+        <li>None of the three shows Ly&alpha; emission, and all three show a Ly&alpha; damping wing from neutral hydrogen, which moved their photometric redshifts up to <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span>.</li>
+        <li>Blending, the bursts and the overestimated redshifts make each cataloged system appear more luminous and more massive than any of its components. Resolved, each is consistent with a typical progenitor of a massive galaxy at <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;4</span>.</li>
+        <li>The other two candidates are quiescent galaxies at <span class="nowrap"><i>z</i>&#8239;=&#8239;1.73</span> and 2.84, whose old stellar populations mimicked a galaxy at <span class="nowrap"><i>z</i>&#8239;&asymp;&#8239;9</span> in the photometry.</li>
+      </ol>
+      <p class="small">
+        At the prism&rsquo;s resolution (<i>R</i>&#8239;&asymp;&#8239;100) the spectra carry no kinematic information.
+        Targets, figures and the cubes are on the <a href="results.html">Results</a> page; selection and
+        observations on the <a href="survey-design.html">Observations</a> page.
       </p>
-    </div>
-  </section>
 
-  <!-- ═══ BIG PICTURE ═════════════════════════════════════════════════ -->
-  <section>
-    <div class="container split">
-      <h2>The big picture</h2>
-      <div class="split-body prose">
-        <p>
-          Shortly after the Big Bang, a fog of neutral hydrogen blocked ultraviolet light. The first
-          galaxies ionized the gas around them, carving transparent bubbles through it in a process
-          called <strong>cosmic reionization</strong>.
-        </p>
-        <p>
-          The brightest galaxies of that era looked extraordinary: so luminous and so massive, so early,
-          that models of galaxy formation struggle to explain them. We call them <strong>Beasts</strong>.
-        </p>
-        <p>
-          JWST&rsquo;s integral field unit records a spectrum at every point of its image, so it can split
-          a source into its parts. Each of our three Beasts came apart into two or three galaxies, close
-          enough to be interacting. In two of them, a galaxy that formed most of its stars in the last
-          10 million years sits right beside an older neighbour, and an encounter between them may have
-          set off the burst.
-        </p>
-        <p>
-          Blended together and lit up by those bursts, each group passed for a single galaxy brighter and
-          more massive than any of its members. Neutral hydrogen around them also absorbed their light in
-          a way that made them look more distant than they are. Resolved, each looks like an ordinary
-          ancestor of a massive galaxy a billion years later.
-        </p>
-      </div>
-    </div>
-  </section>
+      <h2 id="next">Follow-up</h2>
+      <p>
+        JWST Cycle&nbsp;5 program GO&nbsp;11286, <i>The Euclid&ndash;JWST Synergy: Revealing the Nature of Extremely
+        Luminous <span class="nowrap">z&#8239;&sim;&#8239;9</span> Galaxies</i> (PI N. Allen; co-PIs P. Oesch and
+        J. Weaver), was approved in March 2026. It will observe seven Euclid-selected candidates at
+        <span class="nowrap"><i>z</i>&#8239;&sim;&#8239;9</span> with the NIRSpec IFU.
+      </p>
+      <p class="small"><a href="https://www.stsci.edu/jwst/science-execution/approved-programs/general-observers/cycle-5-go">Cycle&nbsp;5 approved programs (STScI)</a></p>
 
-  <!-- ═══ THE PROGRAM ══════════════════════════════════════════════════ -->
-  <section id="design">
-    <div class="container">
-      <h2>How the program works</h2>
-      <div class="cards">
-        <a class="card" href="survey-design.html#spectroscopy">
-          <div class="card-title">Why spectroscopy</div>
-          <div class="card-desc">
-            Photometry cannot tell a Lyman break at <em>z</em>&#8239;=&#8239;9 from an old galaxy at
-            <em>z</em>&#8239;=&#8239;2. A spectrum can, and two of our five candidates proved the point.
-          </div>
-          <div class="card-more">Read &rarr;</div>
-        </a>
-        <a class="card" href="survey-design.html#targets">
-          <div class="card-title">Finding the targets</div>
-          <div class="card-desc">
-            The brightest early galaxies are rare, so finding them takes sky area rather than depth.
-            Two square degrees of COSMOS supplied five.
-          </div>
-          <div class="card-more">Read &rarr;</div>
-        </a>
-        <a class="card" href="survey-design.html#observing">
-          <div class="card-title">Observing strategy</div>
-          <div class="card-desc">
-            Five pointings with the NIRSpec IFU and one prism covering 0.6&ndash;5.3&thinsp;&mu;m.
-            At <em>R</em>&thinsp;&sim;&thinsp;100 the prism rules out kinematics.
-          </div>
-          <div class="card-more">Read &rarr;</div>
-        </a>
-      </div>
-    </div>
-  </section>
+      <h2 id="papers">Publications</h2>
 
-  <!-- ═══ WHAT'S NEXT ══════════════════════════════════════════════════ -->
-  <section id="next">
-    <div class="container split">
-      <h2>What&rsquo;s next</h2>
-      <div class="split-body">
-        <div class="pub-year">JWST Cycle&thinsp;5 &middot; GO&thinsp;11286 &middot; Approved March 2026</div>
-        <div class="pub-title">The Euclid&ndash;JWST Synergy: Revealing the Nature of Extremely Luminous <em>z</em>&#8239;&sim;&#8239;9 Galaxies</div>
-        <div class="pub-authors" style="margin-bottom:24px;">
-          PI: Natalie Allen (Niels Bohr Institute) &middot; Co-PIs: Pascal Oesch, John Weaver
-        </div>
-        <div class="stats" style="margin-bottom:24px;">
-          <div><div class="stat-val">7</div><div class="stat-key">Targets</div></div>
-          <div><div class="stat-val">&minus;23</div><div class="stat-key">M<sub>UV</sub></div></div>
-          <div><div class="stat-val">NIRSpec/IFU</div><div class="stat-key">Instrument</div></div>
-        </div>
-        <div class="prose">
-          <p>
-            Euclid will find many more sources like ours, over far more sky. Our results say that
-            confirming them takes spatially resolved spectroscopy: Cycle&thinsp;5 points the same
-            instrument at seven Euclid-selected candidates at <em>z</em>&#8239;&sim;&#8239;9, over two
-            magnitudes brighter than anything JWST has selected for itself at that redshift.
-          </p>
-        </div>
-        <div class="hero-actions" style="margin-top:24px;">
-          <a href="https://www.stsci.edu/jwst/science-execution/approved-programs/general-observers/cycle-5-go" target="_blank" rel="noopener" class="btn btn-ghost">Cycle&thinsp;5 approved programs &#8599;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ PAPERS ═══════════════════════════════════════════════════════ -->
-  <section id="papers">
-    <div class="container split">
-      <h2>Papers</h2>
-      <div class="split-body">
-
-        <div class="pub-group">
-        <h3 class="sub">BEASTS papers</h3>
-
+      <h3 class="refgroup">BEASTS papers</h3>
+      <ol class="refs">
         <!-- ── PRIMARY PAPER ─────────────────────────────────────────────
-             Replace the pub-pending line with the full citation once published:
+             Once published, replace the <li> below with the full citation, e.g.
 
-             <div class="pub-year">2027 &middot; ApJ, XXX, XX</div>
-             <div class="pub-title">Beasts in the Bubbles I: ...</div>
-             <div class="pub-authors">Weaver, J.&thinsp;R., et al. (2027)</div>
-             <div class="pub-links">
-               <a class="pub-link" href="https://arxiv.org/abs/XXXX.XXXXX" target="_blank" rel="noopener">arXiv</a>
-               <a class="pub-link" href="https://doi.org/..." target="_blank" rel="noopener">Journal</a>
-               <a class="pub-link" href="https://ui.adsabs.harvard.edu/abs/..." target="_blank" rel="noopener">ADS</a>
-             </div>
+             <li>Weaver, J. R., et al. 2027, ApJ, XXX, XX, <i>Beasts in the Bubbles I: ...</i>
+               <span class="links"><a href="https://arxiv.org/abs/XXXX.XXXXX">arXiv</a> &middot;
+               <a href="https://doi.org/...">DOI</a> &middot;
+               <a href="https://ui.adsabs.harvard.edu/abs/...">ADS</a></span></li>
+
+             Resolve every arXiv ID, DOI and ADS link before adding it.
         ─────────────────────────────────────────────────────────────────── -->
-        <div class="pub">
-          <div class="pub-year">Paper I &middot; JWST GO 2659</div>
-          <div class="pub-title">Beasts in the Bubbles I: Resolving apparently ultra-luminous and massive <em>z</em>&#8239;&asymp;&#8239;7&ndash;8 galaxies into starbursting close multiples with the NIRSpec IFU</div>
-          <div class="pub-authors">Weaver, J.&thinsp;R., et al.</div>
-          <div class="pub-pending">In preparation &mdash; citation and links will appear here.</div>
-        </div>
+        <li>Weaver, J. R., et al., in prep., <i>Beasts in the Bubbles I: Resolving apparently ultra-luminous and massive <span class="nowrap">z&#8239;&asymp;&#8239;7&ndash;8</span> galaxies into starbursting close multiples with the NIRSpec IFU</i></li>
 
-        <!-- ── COMPANION PAPERS: replace the pub-pending line with the citation once out ── -->
-        <div class="pub">
-          <div class="pub-year">Companion paper &middot; BEASTS-2</div>
-          <div class="pub-authors">Manesh, F., et al. (in prep.)</div>
-          <div class="pub-pending">Joint analysis of the ALMA data and NIRSpec IFU spectra of BEASTS-2. Title and links will appear here.</div>
-        </div>
+        <!-- ── COMPANION PAPERS: replace each <li> with the citation once out ── -->
+        <li>Manesh, F., et al., in prep., joint analysis of the ALMA data and NIRSpec IFU spectra of BEASTS-2</li>
+        <li>Nezhad, N., et al., in prep., the NIRSpec IFU data reduction of the program</li>
+        <!-- ── ADD BEASTS PAPERS ABOVE: copy an <li> block ── -->
+      </ol>
 
-        <div class="pub">
-          <div class="pub-year">Data reduction &middot; NIRSpec IFU</div>
-          <div class="pub-authors">Nezhad, N., et al. (in prep.)</div>
-          <div class="pub-pending">The NIRSpec IFU reduction pipeline behind the program&rsquo;s cubes. Title and links will appear here.</div>
-        </div>
+      <!-- ═══ ENABLING WORK: the catalog and candidate sample the program was built on ═══ -->
+      <h3 class="refgroup">Enabling work</h3>
+      <ol class="refs">
+        <li>Weaver, J. R., Kauffmann, O. B., Ilbert, O., et al. 2022, ApJS, 258, 11, <i>COSMOS2020: A Panchromatic View of the Universe to <span class="nowrap">z&#8239;&sim;&#8239;10</span> from Two Complementary Catalogs</i>
+          <span class="links"><a href="https://arxiv.org/abs/2110.13923">arXiv</a> &middot; <a href="https://doi.org/10.3847/1538-4365/ac3078">DOI</a> &middot; <a href="https://ui.adsabs.harvard.edu/abs/2022ApJS..258...11W">ADS</a></span></li>
+        <!-- Kauffmann et al. 2022: identifiers checked against Crossref, arXiv and ADS, Dec 2026 -->
+        <li>Kauffmann, O. B., Ilbert, O., Weaver, J. R., et al. 2022, A&amp;A, 667, A65, <i>COSMOS2020: UV-selected galaxies at <span class="nowrap">z&#8239;&ge;&#8239;7.5</span></i>
+          <span class="links"><a href="https://arxiv.org/abs/2207.11740">arXiv</a> &middot; <a href="https://doi.org/10.1051/0004-6361/202243088">DOI</a> &middot; <a href="https://ui.adsabs.harvard.edu/abs/2022A%26A...667A..65K">ADS</a></span></li>
+      </ol>
 
-        <!-- ── ADD BEASTS PAPERS ABOVE: copy a <div class="pub">…</div> block ── -->
-        </div>
-
-        <!-- ═══ ENABLING WORK: the catalog and candidate sample the program was built on ═══ -->
-        <div class="pub-group">
-        <h3 class="sub">Enabling work</h3>
-
-        <!-- ── COSMOS2020 ─────────────────────────────────────────────── -->
-        <div class="pub">
-          <div class="pub-year">2022 &middot; ApJS, 258, 11 &middot; Parent catalog</div>
-          <div class="pub-title">COSMOS2020: A Panchromatic View of the Universe to <em>z</em>&#8239;&sim;&#8239;10 from Two Complementary Catalogs</div>
-          <div class="pub-authors">Weaver, J.&thinsp;R., Kauffmann, O.&thinsp;B., Ilbert, O., McCracken, H.&thinsp;J., Moneti, A., Toft, S., Brammer, G., Shuntov, M., Davidzon, I., et al. (57 authors)</div>
-          <div class="pub-links">
-            <a class="pub-link" href="https://arxiv.org/abs/2110.13923" target="_blank" rel="noopener">arXiv</a>
-            <a class="pub-link" href="https://doi.org/10.3847/1538-4365/ac3078" target="_blank" rel="noopener">ApJS</a>
-            <a class="pub-link" href="https://ui.adsabs.harvard.edu/abs/2022ApJS..258...11W" target="_blank" rel="noopener">ADS</a>
-          </div>
-        </div>
-
-        <!-- ── KAUFFMANN ET AL. 2022 (identifiers checked against Crossref, arXiv and ADS, Dec 2026) ── -->
-        <div class="pub">
-          <div class="pub-year">2022 &middot; A&amp;A, 667, A65 &middot; Candidate sample</div>
-          <div class="pub-title">COSMOS2020: UV-selected galaxies at <em>z</em>&#8239;&ge;&#8239;7.5</div>
-          <div class="pub-authors">Kauffmann, O.&thinsp;B., Ilbert, O., Weaver, J.&thinsp;R., McCracken, H.&thinsp;J., Milvang-Jensen, B., et al.</div>
-          <div class="pub-links">
-            <a class="pub-link" href="https://arxiv.org/abs/2207.11740" target="_blank" rel="noopener">arXiv</a>
-            <a class="pub-link" href="https://doi.org/10.1051/0004-6361/202243088" target="_blank" rel="noopener">A&amp;A</a>
-            <a class="pub-link" href="https://ui.adsabs.harvard.edu/abs/2022A%26A...667A..65K" target="_blank" rel="noopener">ADS</a>
-          </div>
-        </div>
-        </div>
-
-      </div>
     </div>
-  </section>
+  </main>
 
   <footer>
-    <div class="container">
-      <p>
-        <strong>Beasts in the Bubbles</strong>
-        &nbsp;&middot;&nbsp; JWST Cycle&thinsp;1 GO&thinsp;2659 &nbsp;&middot;&nbsp; NIRSpec/IFU &nbsp;&middot;&nbsp; COSMOS
-      </p>
-      <p>
-        PI: J.&thinsp;R. Weaver &nbsp;&middot;&nbsp; MIT Kavli Institute for Astrophysics and Space Research
-        &nbsp;&middot;&nbsp; <a href="https://mast.stsci.edu/search/ui/#/jwst" target="_blank" rel="noopener">Data on MAST</a>
-        &nbsp;&middot;&nbsp; <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659" target="_blank" rel="noopener">ADS</a>
-        &nbsp;&middot;&nbsp; <a href="team.html#contact">Contact</a>
-      </p>
+    <div class="wrap">
+      <p>Beasts in the Bubbles &middot; JWST Cycle&nbsp;1 GO&nbsp;2659 &middot; PI J.&nbsp;R. Weaver, MIT Kavli Institute for Astrophysics and Space Research</p>
+      <p><a href="https://mast.stsci.edu/search/ui/#/jwst">Data on MAST</a> &middot; <a href="https://ui.adsabs.harvard.edu/search/q=program_id%3A2659">ADS</a> &middot; <a href="team.html#contact">Contact</a></p>
       <!-- Partner logos: add or remove an <li> to change them. -->
       <ul class="partners">
-        <li><img src="images/logos/nasa.webp" alt="NASA" height="56" loading="lazy"></li>
-        <li><img src="images/logos/mit.svg" alt="Massachusetts Institute of Technology" height="40" loading="lazy"></li>
-        <li><img src="images/logos/dawn.webp" alt="Cosmic Dawn Center (DAWN)" height="40" loading="lazy"></li>
-        <li><img src="images/logos/ucr.webp" alt="University of California, Riverside" height="56" loading="lazy"></li>
+        <li><img src="images/logos/nasa.webp" alt="NASA" loading="lazy"></li>
+        <li><img src="images/logos/mit.svg" alt="Massachusetts Institute of Technology" loading="lazy"></li>
+        <li><img src="images/logos/dawn.webp" alt="Cosmic Dawn Center (DAWN)" loading="lazy"></li>
+        <li><img src="images/logos/ucr.webp" alt="University of California, Riverside" loading="lazy"></li>
       </ul>
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
 </body>
 </html>
