@@ -1,7 +1,7 @@
 /* Beasts in the Bubbles — cube viewer
  *
  * Shows the NIRSpec IFU cubes of the three systems one wavelength bin at a time, next to the
- * deblended component spectra of Paper I. Data: data/cubes/beasts-N.png (greyscale sprite, one
+ * deblended component spectra of the overview paper. Data: data/cubes/beasts-N.png (greyscale sprite, one
  * tile per bin) and beasts-N.json (bin wavelengths, geometry, component positions, compass,
  * spectra), written by tools/export_cube_previews.py.
  */

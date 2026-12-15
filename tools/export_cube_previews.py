@@ -4,7 +4,7 @@ For each core system, writes to data/cubes/ (relative to the website root):
   beasts-N.png   8-bit greyscale sprite of the wavelength-binned, background-subtracted cube cutout
                  (one tile per bin, row-major, north-east orientation of the cube's own pixel grid)
   beasts-N.json  bin wavelengths, sprite geometry, stretch, component positions, compass, and the
-                 deblended component and total spectra of Paper I (f_lambda, 1e-20 erg/s/cm2/A)
+                 deblended component and total spectra of the overview paper (f_lambda, 1e-20 erg/s/cm2/A)
 
 Run with the beasts project venv, from the website root:
     ~/Projects/Current/beasts/.venv/bin/python tools/export_cube_previews.py ~/Projects/Current/beasts

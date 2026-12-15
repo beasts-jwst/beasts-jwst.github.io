@@ -1,7 +1,7 @@
 """Export the site's figures from the dark-background copies made for the talks.
 
 Reads talks/qso_group/dark/ in the BEASTS project (written by talks/qso_group/darken.py) and writes to images/:
-  overview.webp           Fig. 1 of Paper I
+  overview.webp           Fig. 1 of the overview paper
   cosmos2020-vs-ifu.webp  BEASTS-2 in H, Ks and IRAC ch1: IFU cube (top), COSMOS2020 (bottom); same crop as the talk
 
 Needs pdftocairo (poppler). Run from the website root:
