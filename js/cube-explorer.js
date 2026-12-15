@@ -10,7 +10,7 @@
   if (!root) return;
 
   const NS = 'http://www.w3.org/2000/svg';
-  const COL = { A: '#4169e1', B: '#ff8c00', C: '#2e9e52', total: '#c3c7cd' };
+  const COL = { A: '#6896ff', B: '#ff8c00', C: '#4cb86a', total: '#c3c7cd' };
   // rest-frame vacuum wavelengths [Å]
   const MARKS = [['Lyα', 1215.67], ['C III]', 1908.7], ['[O II]', 3728.5], ['Hγ', 4341.7], ['Hβ+[O III]', 4935]];
   const LINES = [['C III] λ1909', 1908.7], ['[O II] λ3727', 3728.5], ['[Ne III] λ3869', 3869.9], ['Hδ', 4102.9],

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261215b">
+  <link rel="stylesheet" href="css/style.css?v=20261215c">
 </head>
 <body id="top">
 
@@ -103,6 +103,18 @@
         source in the cube at once. The <a href="#cubes">cube viewer</a> shows the data and the separated spectra.
       </p>
 
+      <!-- From the talk's dark figures; re-export with tools/export_figures.py -->
+      <figure>
+        <img src="images/cosmos2020-vs-ifu.webp" width="1747" height="1150" loading="lazy"
+             alt="BEASTS-2 in three bands, with the IFU above and COSMOS2020 below. In the IFU images it is an elongated chain of components; in the COSMOS2020 images it is a single faint blur.">
+        <figcaption>
+          <b>BEASTS-2 in the IFU cube (top) and in COSMOS2020 (bottom).</b> The cube is integrated through the
+          VISTA <i>H</i> and <i>K<sub>s</sub></i> and IRAC channel&nbsp;1 filters. One source in the catalog
+          images is three components in the cube. Circles are 2&Prime; across in both rows, boxes mark the IFU field, and
+          north is up, east left.
+        </figcaption>
+      </figure>
+
       <h3 id="selection">Target selection</h3>
       <p>
         The most luminous galaxies at these redshifts are rare and largely absent from the small JWST deep
@@ -181,15 +193,13 @@
            To add a figure, copy this <figure> block, put the image in images/ and keep the alt text. -->
       <h3 id="figure-1">Figure 1</h3>
       <figure>
-        <div class="paper-fig">
-          <img src="images/overview.webp" width="1383" height="1595" loading="lazy"
+        <img src="images/overview.webp?v=20261215c" width="1824" height="2104" loading="lazy"
                alt="Three rows, one per system. Left: a colour IFU image and a detection image outlining each component. Right: the spectrum of each component and of the whole system from 0.8 to 5.2 microns, with the Lyman break and strong oxygen and hydrogen lines marked.">
-        </div>
         <figcaption>
           <b>IFU images and component spectra of the three systems.</b> Left: colour image from the cube
           (top) and 1&ndash;3&#8239;&micro;m detection image with the component footprints (bottom). Hue is from
           rest-frame [O&#8239;<span class="sc">iii</span>]+H&beta; (red), 3500&ndash;4300&#8239;&Aring; (green) and
-          1400&ndash;2400&#8239;&Aring; (blue). Right: component spectra and grouped total in <i>f</i><sub>&lambda;</sub>,
+          1400&ndash;2400&#8239;&Aring; (blue). Right: component spectra and their sum (&ldquo;unresolved&rdquo;) in <i>f</i><sub>&lambda;</sub>,
           offset vertically, with 1&sigma; uncertainties (grey). The components of each system have distinct spectra.
         </figcaption>
       </figure>
@@ -386,6 +396,6 @@
   </footer>
 
   <script src="js/nav.js?v=20261215b"></script>
-  <script src="js/cube-explorer.js"></script>
+  <script src="js/cube-explorer.js?v=20261215c"></script>
 </body>
 </html>

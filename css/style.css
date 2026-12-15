@@ -9,9 +9,9 @@
   --muted:  #9aa1ac;
   --purple: #b9a7fc;   /* accent: logo, links, current page */
   --link:   var(--purple);
-  --comp-a: #4169e1;   /* component colours as in the paper's figures */
+  --comp-a: #6896ff;   /* component colours as in the dark versions of the paper's figures */
   --comp-b: #ff8c00;
-  --comp-c: #2e9e52;
+  --comp-c: #4cb86a;
   --serif:  'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans:   'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wide:   960px;
@@ -76,7 +76,6 @@ figcaption { font: 14px/1.6 var(--sans); color: var(--muted); margin-top: 12px; 
 figcaption b { color: var(--text); font-weight: 600; }
 .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .triptych a { display: block; }
-.paper-fig { background: #ffffff; padding: 12px; }
 
 /* ── References ── */
 .refs { list-style: none; max-width: var(--prose); }
