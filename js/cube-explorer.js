@@ -106,7 +106,7 @@
       el(plot, 'text', { x, y: P.y0 - 4, 'text-anchor': 'middle', class: 'lbl' }, name);
     }
 
-    cursor = el(plot, 'rect', { y: P.y0, height: P.y1 - P.y0, fill: 'rgba(241,242,244,0.12)' });
+    cursor = el(plot, 'rect', { y: P.y0, height: P.y1 - P.y0, fill: 'rgba(185,167,252,0.2)' });
     const labs = Object.keys(S.spec);
     for (const lab of ['total', ...labs.filter((l) => l !== 'total')]) {
       el(plot, 'path', { d: path(S.spec_wave, S.spec[lab]), fill: 'none', stroke: COL[lab], 'clip-path': 'url(#' + clip + ')',
