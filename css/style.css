@@ -37,8 +37,10 @@ img { max-width: 100%; height: auto; display: block; }
 .brand { color: var(--strong); text-decoration: none; }
 .brand:hover { color: var(--strong); }
 .brand .wordmark { font: 600 20px/1 var(--sans); letter-spacing: 0.14em; white-space: nowrap; }
-/* the E of the wordmark: three claw gashes, one cap height tall, sitting on the baseline */
-.brand .claw { height: 0.73em; width: auto; vertical-align: baseline; fill: var(--purple); margin: 0 0.16em 0 0.02em; overflow: visible; }
+/* the E of the wordmark: three claw gashes, larger than the cap height, overlapping the B and A;
+   the background-coloured stroke cuts a thin gap where they cross the letters */
+.brand .claw { position: relative; height: 0.73em; width: auto; vertical-align: baseline; margin: 0 0.16em 0 0.02em; overflow: visible;
+  fill: var(--purple); stroke: var(--bg); stroke-width: 0.9; stroke-miterlimit: 2; paint-order: stroke; }
 .site-nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .site-nav a { font: 14px/1.4 var(--sans); color: var(--muted); text-decoration: none; padding: 6px 0; display: inline-block; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--strong); }
