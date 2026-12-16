@@ -62,7 +62,8 @@ h2 + h3 { margin-top: 0; }
 h2 + .sub { margin: -12px 0 20px; }
 p, ol, ul.plain { max-width: var(--prose); }
 p + p { margin-top: 14px; }
-.intro { margin-top: 28px; font-size: 18px; }
+.intro { font-size: 20px; line-height: 1.6; color: var(--strong); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 ol.results { padding-left: 1.3em; }
 ol.results li { margin-bottom: 10px; padding-left: 4px; }
 .small { font: 14px/1.6 var(--sans); color: var(--muted); }
@@ -159,7 +160,7 @@ footer a:hover { color: var(--strong); }
   .site-nav { width: 100%; }
   .site-nav ul { flex-wrap: nowrap; justify-content: space-between; gap: 0 8px; }
   .site-nav a { font-size: 13px; }
-  .intro { font-size: 17px; }
+  .intro { font-size: 18px; }
   .triptych { grid-template-columns: 1fr; }
   .explorer-grid { grid-template-columns: 1fr; }
   .explorer canvas { max-width: 300px; }
